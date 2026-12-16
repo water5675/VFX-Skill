@@ -1,0 +1,43 @@
+{
+  "key": "LQ-REDWINGS",
+  "display_name": "Aura_RedWings",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_RedWings",
+  "counts": {"emitters": 5, "beams": 0, "trails": 0, "lights": 2, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts); wing attachments are parented to UpperTorso",
+    "carriers": "UpperTorso/Wing Left and UpperTorso/Wing right (one wing emitter and one PointLight each, mirrored attachments rotated); HumanoidRootPart (3 emitters: bat, two heart layers)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "none"
+  },
+  "entry_point": "none needed: all 5 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 22 studs, close camera 10 studs, 2.2 s real time per sheet, no slow motion. Shutdown sheet is harness-driven. Other auras (a fire ball, a clock ring, purple lightning, bubbles) share the frame and are not part of this effect.",
+  "captures": [
+    "evidence/ref/LQ-REDWINGS/b26_wide_steady.jpg",
+    "evidence/ref/LQ-REDWINGS/b26_close_steady.jpg",
+    "evidence/ref/LQ-REDWINGS/b26_wide_shutdown.jpg",
+    "evidence/ref/LQ-REDWINGS/b26_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: a dark red bat-wing sprite on the back, red bats and pink-red hearts floating up. In the close sheet only one wing is clearly visible (the other is hidden behind the body from this camera). Fine at close range; small and cluttered by the neighbours in the wide sheet.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; wing lifetime 2 s at 3 per s per wing; bats 1.75 s at 10 per s; hearts 2 s at 8 and 5 per s. Wing transparency 0:1, 0.115:0, 0.871:0, 1:1 (fade in and out at the ends of the 2 s life).",
+    "observed": "Steady over 2.2 s with new bats and hearts every few frames. On shutdown the wing is still full at about +0.85 s, smaller by about +1.2 s, faint at +1.3-1.5 s and gone by about +1.6-1.7 s (b batch, approximate).",
+    "inferred": "The 1-2 s tail after shutdown matches the 2 s lifetimes."
+  },
+  "loop": {
+    "entry": "Startup sheet (b26_wide_startup, harness): no wing in the first cells (to about +0.4 s), faint wing from about +0.55 s, dark wing full by about +1.1 s.",
+    "cycle": "Continuous: roughly 6 overlapping wing sprites per side, each living 2 s and fading in and out at its ends; bats on a 30 fps loop flipbook.",
+    "exit": "Harness-driven: wings hold to about 1.0 s then fade out by about 1.6 s, hearts and bats are gone about 2 s after switch-off."
+  },
+  "unresolved": ["Whether the second wing is visible from the opposite side was not checked (only front-left camera in the sheets)"],
+  "particle_budget": {"layers": 5, "burst_particles": 0, "steady_particles_estimate": 56},
+  "top_textures": [
+    "140086278326241: dark bat-wing illustration (3 studs)",
+    "12800352088: white bat silhouettes flipbook 2x2",
+    "12758468376: hearts flipbook 4x4 (two emitters)"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown wing: still seen at 0.7 s -> full to ~0.85-1.0 s, faint 1.3-1.5 s, gone ~1.6-1.7 s; startup sheet read (wing from ~0.55 s, full ~1.1 s) and added to captures; steady claims unchanged (one wing readable in close sheet); could not confirm the 2 s tail of hearts/bats because neighbours share the frame."
+}

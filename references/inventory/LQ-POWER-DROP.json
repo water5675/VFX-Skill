@@ -1,0 +1,18 @@
+{
+  "key": "LQ-POWER-DROP", "display_name": "Power Drop aura (white-hot green-yellow flame column)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/power drop aura",
+  "counts": {"emitters": 9, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "Anchored R6 dummy: Head, Torso, Left/Right Arm, Left/Right Leg, all Transparency 1, with one SpecialMesh; the emitters sit directly on these parts", "carriers": "Head (2), Torso (3), each arm and leg (1)", "scripts": "none", "animation": "none", "other": "none"},
+  "entry_point": "none needed: all 9 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored R6 rig; steady = native playback; startup/shutdown = harness switching emitters on/off (startup sheet opened)",
+  "captures": ["evidence/ref/LQ-POWER-DROP/b33_wide_steady.jpg", "evidence/ref/LQ-POWER-DROP/b33_close_steady.jpg", "evidence/ref/LQ-POWER-DROP/b33_wide_startup.jpg", "evidence/ref/LQ-POWER-DROP/b33_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own: a large yellow-white teardrop column with green edge wisps. In the close view the core is solid white, so no inner detail is visible. Other auras share the frame.",
+  "timing": {"authored": "No EmitDelay or EmitDuration; lifetimes 3 s on the six 'in' layers, 0.4 s on the torso arcs and 0.1 s on the 'out' layers", "observed": "In the startup sheet the full yellow-white column already stands in the first cell (+0.02 s) and no build-up is visible (could not confirm why; the 3 s lifetimes may still be carrying the earlier column); in the shutdown sheet (3.2 s) the column keeps its full size to about +2.4 s, thins from about +2.6 s and is small at about +3.0 s; in the steady sheet the column holds with only edge wisps moving", "inferred": "The 3 s 'in' layers at rate 300 each are the whole mass; the build-up is faster than their lifetime because of the high rate"},
+  "loop": {"entry": "Harness-driven startup: full column already present in the first cell (+0.02 s), build-up not visible", "cycle": "no authored cycle; steady column, wisps flicker at 0.1-0.4 s", "exit": "Harness-driven shutdown: column holds to about +2.4 s (3 s particle lifetimes), thins from about +2.6 s, small by about +3.0 s"},
+  "unresolved": ["Texture 7451697448 renders blank on the wall (not viewed)", "Exact blown-out core size, since brightness saturates in the video"],
+  "particle_budget": {"layers": 9, "burst_particles": 0, "steady_particles_estimate": 5443},
+  "top_textures": ["7451746284 soft swirling smoke cloud", "7387058218 thin curved arc line", "7451697448 blank on wall (not viewed)"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; startup: green puff at +0.02 s and full column by +0.42 s -> column already full in first cell (+0.02 s), build-up not visible, could not confirm why; shutdown sheet now read (column holds to ~2.4 s, thins from ~2.6 s) and added to captures; steady claims unchanged."
+}

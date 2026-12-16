@@ -1,0 +1,45 @@
+{
+  "key": "R6-AURA",
+  "display_name": "R6 violet sigil aura",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/R6",
+  "counts": {"emitters": 52, "beams": 32, "trails": 0, "lights": 1, "scripts": 1},
+  "dependencies": {
+    "rig": "R6 rig (Head, Torso, 4 limbs, HumanoidRootPart transparent); layers ride body parts and HRP attachments",
+    "carriers": "Head (1) + Head/eye[1], eye[2] (1 each) + Head/Scarf Rings (1); Torso (1) + Torso/aura (12, halo); each limb part (1); HumanoidRootPart/Floor at y -2.85 (15, ground); HumanoidRootPart/DebrisRing/1..8 ring r 2.6-3.1 studs (2 each); limb/leg/{front,left,right,back} Bottom->Top attachment pairs (2 beams each, 32 total)",
+    "scripts": "R6/Anim (lab:dumps/scripts/R6/202_Anim.lua): loads and loops the idle animation; does not touch any emitter",
+    "animation": "R6/Anim/idle rbxassetid://132041826547834, Looped",
+    "other": "HumanoidRootPart/PointLight brightness 1 range 10 colour #5555ff"
+  },
+  "entry_point": "All 52 emitters and 32 beams authored Enabled=true; they run on their own in Play mode. Anim script only plays the idle.",
+  "preview_setup": "Native loop filmed from the original (b13 steady wide 22 studs / close 9 studs). shutdown/startup sheets are the capture harness switching the emitters off and on.",
+  "captures": [
+    "evidence/ref/R6-AURA/b13_wide_steady.jpg",
+    "evidence/ref/R6-AURA/b13_close_steady.jpg",
+    "evidence/ref/R6-AURA/b13_wide_shutdown.jpg",
+    "evidence/ref/R6-AURA/b13_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays as a steady loop with no gaps or pops in the steady sheets. The last cell of each steady sheet is a different framing (harness camera change), not part of the effect.",
+  "timing": {
+    "authored": "Persistent; lifetimes 0.5-5 s (halo/floor 1 s, Debris 0.5 s, rays 3-5 s, Dark floor 3 s, Images/Hit 1 2 s). Cue attributes present but unused natively: eyes EmitCount 20 EmitDelay 0, rays EmitCount 3, Slash/hlow EmitCount 0 EmitDelay 0, Debris2 EmitDuration 0.",
+    "observed": "Steady sheets (recorder clock, times approximate): no visible cycle; sigil rings turn slowly and pulse as 1 s particles overlap. Startup: first sigils at about 0.4 s, full read by about 1.0 s. Shutdown: halo gone by about 0.9 s, dark floor smudge by about 1.7 s, floor rays linger to about 2.3 s.",
+    "inferred": "Every halo layer fades in to opacity 0 at mid-life (0:1 0.5:0 1:1), so each sprite is a 1 s pulse; a few overlapping 1 s pulses per layer read as a continuous breathe."
+  },
+  "loop": {
+    "entry": "Harness-driven on: about 0.4 s blank (sprites are born fully transparent), full by about 1.0 s.",
+    "cycle": "No authored period; 1 s halo pulses (rate 2-15) with rays 3-5 s underneath.",
+    "exit": "Harness-driven off: halo clears in about 0.9 s, floor dark and rays trail to about 2.3 s (longest lifetimes)."
+  },
+  "unresolved": ["AuraInstance", "_v", "SMOOTHSEQUENCE_Size", "SMOOTHSEQUENCE_Transparency", "EmitCount/EmitDelay/EmitDuration on a persistent effect (not fired natively)"],
+  "particle_budget": {"layers": 52, "burst_particles": 46, "steady_particles_estimate": 385},
+  "top_textures": [
+    "92606481798283: ornate sigil ring, eight points",
+    "113974948433764: thin ring with diamond studs",
+    "16877853821: 4x4 dotted arc ring flipbook",
+    "14128173698: soft tapered light cone ray",
+    "7216852031: soft cloud smoke puff",
+    "107728113301604: wavy vertical smoke strands, tiling"
+  ]
+}

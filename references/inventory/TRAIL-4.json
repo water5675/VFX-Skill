@@ -1,0 +1,47 @@
+{
+  "key": "TRAIL-4",
+  "display_name": "Trail Pack / Part[3] (green ribbon with spiky fire head)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[3]",
+  "counts": {"emitters": 7, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[3] (7.17 x 1 x 2, Transparency 1, Anchored, upright) holds both Trails; Attachment[4] (local X +0.262) holds all 7 emitters. Attachment layout as Part[2]: +-3.185, 0, +0.262, -3.729, -1.734, 0; trail pair not resolvable by name.",
+    "scripts": "Trail Pack/Part[3]/Script (lab:dumps/scripts/Trail_Pack/76_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "4 textures; 5 flipbook emitters"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-4/b21_wide_steady.jpg",
+    "evidence/ref/TRAIL-4/b21_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a pale mint ribbon with soft green flame wisps along it and a spiky green-and-black burst locked on the head. TRAIL-9 (magenta) passes in front of the close camera in many cells.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s; emitters Lifetime 1.25 s, rates 15-88, five of seven LockedToPart; mover 3 rad/s.",
+    "observed": "Recorder clock. Continuous; the head burst is always present and flickers through its flipbook (C1 rate 42, Fire rate 46). Pose repeats about every 2.2 s.",
+    "inferred": "Locked layers stay on the head and form the burst; the two unlocked layers (Fire at ZOffset 2 and colorme) form the wake."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pair not resolvable",
+    "No cue attributes; nothing unresolved beyond the attachment pair"
+  ],
+  "particle_budget": {"layers": 9, "burst_particles": 0, "steady_particles_estimate": 339},
+  "top_textures": [
+    "18919601682: pre-coloured magenta-cyan spiky strip",
+    "12251459424: soft wavy smoke strands",
+    "15634556419: 4x4 white fire puffs breaking",
+    "16006613845: 4x4 tiny teardrop flame sparks",
+    "12738486019: thin dark wispy ring",
+    "11755027734: soft round glow dot"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b21_close_steady; no claim changed (green spiky head burst with black spikes at close 0.52-0.78 s and 3.05 s; magenta TRAIL-9 passes in front in many cells; pose repeats about every 2.2 s)."
+}

@@ -1,0 +1,46 @@
+{
+  "key": "ARZIE-PURPLE",
+  "display_name": "Purple arzie (ground burst ending on a glowing ARISE word)",
+  "category": "explosion",
+  "kind": "playable effect",
+  "instance_path": "Workspace/pruple arzie",
+  "counts": {"emitters": 35, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Root 'pruple arzie' (unanchored in the original, per the capture notes) with one Attachment 'Explode' at local (0, 0, 0), world (-436, 2, -26), holding all 35 emitters",
+    "scripts": "none (no lab:dumps/scripts folder for the arzies)",
+    "animation": "",
+    "other": "ARZIE-BLUE is the same layer set recoloured (see its note)"
+  },
+  "entry_point": "none in place: no emitter is Enabled and there is no script; every layer carries only an EmitCount attribute (no EmitDelay), so a driver must call Emit on all 35 at once",
+  "preview_setup": "anchored duplicate of 'pruple arzie' cloned on the client; capture harness fired every EmitCount at time 0 (plugin semantics). r02 wide (48 studs), close (31) and close slow x0.25; b02 filmed from the original (part may have been falling).",
+  "captures": [
+    "evidence/ref/ARZIE-PURPLE/r02_wide.jpg",
+    "evidence/ref/ARZIE-PURPLE/r02_close.jpg",
+    "evidence/ref/ARZIE-PURPLE/r02_close_peak.jpg",
+    "evidence/ref/ARZIE-PURPLE/r02_close_slow.jpg",
+    "evidence/ref/ARZIE-PURPLE/r02_close_slow_peak.jpg",
+    "evidence/ref/ARZIE-PURPLE/b02_close.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays fully: small core flash, flat pink-white ring on the floor, a low violet and black blast with rocks thrown up, then the word ARISE glowing pink above the spot, alone from about 0.8 s, collapsing to a thin line at about 1.29 s. Nothing broken seen.",
+  "timing": {
+    "authored": "One burst at 0 (no EmitDelay). Lifetimes: rings and flashes 0.12-0.7 s, smoke and wisps 0.4-1.5 s, Arise text 1.3 s (size 0 -> 4.95 studs by 0.9 of life, then to 0; squash to -1.54 at the end), Rock6 0.4-2 s with gravity -52.2.",
+    "observed": "Screen clock. 0.02 s small dark-violet core; 0.05-0.1 s flat ring flash on the floor; 0.12-0.4 s main blast about 12-18 studs wide with dark smoke and rocks; ARISE visible from about 0.25 s, alone 0.8-1.13 s, thin line at 1.287 s, gone by 1.42 s.",
+    "inferred": "The text is timed to outlive the blast by about 0.5 s, so the word is the last thing read."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "Root part type and anchoring taken from the capture notes, not from a dump read here",
+    "Whether 'pruple arzie' (purple) or 'blue arzie' was authored first is not recorded (see ARZIE-BLUE)"
+  ],
+  "particle_budget": {"layers": 35, "burst_particles": 313, "steady_particles_estimate": 0},
+  "top_textures": [
+    "76217079921610: renders blank on wall; ARISE word in sheets (inferred)",
+    "85403020583447: 2x2 grey rock chunks",
+    "16892247104: radial spiky starburst ring",
+    "124005197513236: off-centre soft dot",
+    "11799607237: 8x8 small dark smoke tufts",
+    "16877873829: 8x8 grid of small rings"
+  ]
+}

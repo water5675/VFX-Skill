@@ -1,0 +1,44 @@
+{
+  "key": "LQ-ROMANTICBLOOM",
+  "display_name": "Aura_RomanticBloom",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_RomanticBloom",
+  "counts": {"emitters": 7, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts)",
+    "carriers": "HumanoidRootPart/Attachment3 (3 emitters at the feet, 2.85 studs below the root), UpperTorso (4 emitters: two IceEmitter, one StarEmitter, one puff)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "none"
+  },
+  "entry_point": "none needed: all 7 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 17 studs, close camera 7 studs; 2.2 s real time per steady sheet; shutdown sheet 2.6 s is harness-driven (its first cell is carry-over from the close segment). The camera is aimed past this rig in the close sheet and other auras (a tall lavender pillar, red wings, bubbles, fire) fill the frame, so the assignment of pink swirl and falling petals to this effect is inferred from colour, position and the layer table.",
+  "captures": [
+    "evidence/ref/LQ-ROMANTICBLOOM/b28_wide_steady.jpg",
+    "evidence/ref/LQ-ROMANTICBLOOM/b28_close_steady.jpg",
+    "evidence/ref/LQ-ROMANTICBLOOM/b28_wide_shutdown.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own, but could not be read cleanly: a pale pink-white swirl dome near the floor and peach-pink petals and tiny stars drifting down are probably this effect; the torso layers are dwarfed by neighbours.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; lifetimes 0.5-2.4 s; floor layers grow over their life (size 1.5 > 5.4, 1.0 > 3.6, 1.5 > 5.0). One layer has an EmitDelay 0 / EmitCount attribute set that was not fired natively.",
+    "observed": "Constant drifting over 2.2 s with no beat; on shutdown the floor swirl is fading by about +0.7 s and gone by about +1.2 s (b batch, approximate and hard to separate from neighbours).",
+    "inferred": "Fade matches the 1-2.4 s lifetimes."
+  },
+  "loop": {
+    "entry": "Not read: the startup sheet was not opened.",
+    "cycle": "Continuous: floor swirls at 3 per s (1-2 s) and falling petals at 15 per s each (1-2.4 s); no visible loop seam.",
+    "exit": "Harness-driven: gone in about 1 to 1.5 s."
+  },
+  "unresolved": ["Textures 18671876469 and 16879659749 (both IceEmitter layers) render blank on the wall page, so the petal shapes are unknown", "Texture 76951334461630 (8x8) reads dim on the wall; what the two floor layers show on screen is not confirmed", "Which pixels in the sheets belong to this rig (see preview_setup)"],
+  "particle_budget": {"layers": 7, "burst_particles": 0, "steady_particles_estimate": 78},
+  "top_textures": [
+    "76951334461630: dim round puff / ring flipbook 8x8 (2 emitters)",
+    "13992197350: wispy swirl flames flipbook 4x4 (water wave)",
+    "12872162107: four-point star",
+    "14919880888: soft dim smoke puffs flipbook 4x4",
+    "18671876469: blank on the wall page",
+    "16879659749: blank on the wall page"
+  ]
+}

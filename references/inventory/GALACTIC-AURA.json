@@ -1,0 +1,46 @@
+{
+  "key": "GALACTIC-AURA",
+  "display_name": "Galactic singularity aura",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/GlacticOpenSource/Rig",
+  "counts": {"emitters": 30, "beams": 160, "trails": 4, "lights": 1, "scripts": 2},
+  "dependencies": {
+    "rig": "R6 rig plus AuraPart (invisible 5 x 5.4 x 5 box round the body) and two invisible 1-stud parts Orbit1/Orbit2 (start at x -4 / +4 from the root, 1 stud below it) moved by the orb animation",
+    "carriers": "Torso/BodyAuraPulse (2) + MiddleBlackhole (5) + Attachment/SpecAroundEffect (1) at torso centre; AuraPart (8) + ParticleLinesAttachemnt (2); HumanoidRootPart/FloorAttachment y -3 = floor (3); Left Arm (1); Orbit1, Orbit2 (1 + 3 each, 2 trails each); Torso and four limbs: 32 beams each between corner and face-centre attachments (160); Head none",
+    "scripts": "IdleAnimationScript (lab:dumps/scripts/GlacticOpenSource/3_IdleAnimationScript.lua): loops 107991669863755 at speed 0.9, no-gap restart. OrbAnimationScript (5_OrbAnimationScript.lua): loops 84678629862743 at speed 0.20, which moves Orbit1/Orbit2. Neither touches emitters.",
+    "animation": "IdleAnimation 107991669863755; OrbAnimation 84678629862743 (speed 0.2)",
+    "other": "AuraPart/SpotAttachment SpotLight brightness 5, range 12, colour #cb72ff, 6.7 studs above; HumanoidRootPart/AuraSound looped (not assessed)"
+  },
+  "entry_point": "All 30 emitters, 160 beams and 4 trails authored Enabled=true; the two scripts animate the body and the orbit parts.",
+  "preview_setup": "Native loop filmed from the original (b15 steady wide 16 / close 7 studs). shutdown/startup = harness switching emitters (and beams) off and on.",
+  "captures": [
+    "evidence/ref/GALACTIC-AURA/b15_wide_steady.jpg",
+    "evidence/ref/GALACTIC-AURA/b15_close_steady.jpg",
+    "evidence/ref/GALACTIC-AURA/b15_wide_shutdown.jpg",
+    "evidence/ref/GALACTIC-AURA/b15_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays cleanly as a loop. Only one orbit sparkle cluster is clearly visible in the steady sheets (right side); the orbit is slow (animation speed 0.2). A 'Galactic : Singularity' text label above the head is scene content.",
+  "timing": {
+    "authored": "Persistent; lifetimes 1-2 s; AuraPart layers use a late-reveal transparency curve (0:1 0.428:1 0.588:1 0.691:0 1:1).",
+    "observed": "Steady: purple flame skin flows up every body part, black hole on the chest stays, floor swirl turns, side sparkle cluster flickers. Startup (approximate): flame skin by about 0.15 s, black hole by about 0.55 s, floor swirl full by about 1.6 s. Shutdown: body flame skin is already gone in the first frame (about 0.02 s), the black hole shrinks away by about 1.6 s, floor swirl and orbit sparkles fade by about 1.8-2.0 s; a purple-tinted shadow remains (SpotLight stays on).",
+    "inferred": "AuraPart particles move fast while invisible (speed 8-14, drag 5) and only show at about 0.6-0.7 of life, so they appear at the edge of the box, already slowed."
+  },
+  "loop": {
+    "entry": "Harness-driven on: skin first, core second, ground last (about 0.15 / 0.55 / 1.6 s).",
+    "cycle": "No period; orbit animation at 0.2 speed is the only slow motion; everything else is 1-2 s particles and scrolling beams.",
+    "exit": "Harness-driven off: skin cuts at once, core and floor fade over about 1.6-2.0 s; SpotLight and its purple shadow stay."
+  },
+  "unresolved": ["Orbit path shape (animation data not inspected)", "Why only Left Arm carries a 2x2 Energy emitter"],
+  "particle_budget": {"layers": 30, "burst_particles": 0, "steady_particles_estimate": 870},
+  "top_textures": [
+    "16877947889: dark disc with glowing rim",
+    "89272816038619: 4x4 tiny four-point sparkles",
+    "113721094979137: thin wavy jagged outline strands",
+    "12251461261: soft wavy vertical fog",
+    "16892453445: vertical flame-like bars",
+    "106048361727685: thin glowing vertical streak"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: body flame skin is gone at once (first frame), not fading over 1.5-1.8 s, core gone ~1.6 s, floor ~2.0 s; startup floor swirl full ~1.6 s (was 1.6-1.9 / 1.8); steady claims unchanged."
+}

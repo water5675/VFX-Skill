@@ -1,0 +1,49 @@
+{
+  "key": "CARNAGE",
+  "display_name": "Carnage (red arena aura on an R6 character)",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Carnage",
+  "counts": {"emitters": 171, "beams": 0, "trails": 0, "lights": 1, "scripts": 11},
+  "dependencies": {
+    "rig": "R6 character Carnage; HumanoidRootPart Anchored and Transparency 1, body parts unanchored; AnimSaves/Flying_Idle KeyframeSequence (Loop, Action) present but no script plays it",
+    "carriers": "Head (5 steady), HRP/Attachment[2] slash layers, Floor attachment at y -2.37 with Floor (4), Floor/light (17 flat rings), Floor/light/up (3); Fog part 50.6 x 27.2 x 72.8 (Transparency 1, Anchored) with 18 emitters; Main[1] and Main[2] attachments high left and right of the body (24 enabled each plus 4 script-fired ts_ attachments); Spinning (Do not lock to part) attachment with Spinning2[1] and Spinning2[2] at local Z +-40 (16 emitters each plus a 4-layer slash attachment); each limb 5 layers; Torso and Torso/Attachment",
+    "scripts": "11 Client scripts: 8 emitscript loops in Main[1]/Attachment[1-4] (Emit 2, 10, 2, 200 every 8 s) and Main[2]/Attachment[1-4] (Emit 2, 3, 10, 200 every 5 s); MoveScript on Main[1] (amplitude 6, phase pi/2) and Main[2] (amplitude 8, phase 0) moving each attachment on a vertical circle; Spinning script adding 3 degrees of Y orientation per frame",
+    "animation": "Flying_Idle KeyframeSequence stored, not played by any script in the dump",
+    "other": "PointLight brightness 5, range 60, colour (0.596, 0, 0); 8 Sound objects (not described)"
+  },
+  "entry_point": "Always on: 160 Enabled emitters run on their own. Client scripts add timed bursts (Main[1] every 8 s, Main[2] every 5 s via task.wait), orbit Main[1]/Main[2] on vertical circles in HRP-local X/Y (t = tick() * speed, speed 1), and spin the Spinning attachment 3 degrees per frame so Spinning2[1]/[2] sweep a 40-stud radius circle.",
+  "preview_setup": "Native playback in Play mode (Enabled emitters plus the Client scripts), filmed as 18 s steady segments from a wide and a close camera, sampled about every 1.1 s after the first 0.8 s.",
+  "captures": [
+    "evidence/ref/CARNAGE/b17_wide_steady.jpg",
+    "evidence/ref/CARNAGE/b18_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays as a red arena: red floor swirl discs and rings under a small central figure, tall red fog curtains with falling sparks, two swirl discs orbiting fast through the foreground, and occasional large bursts high up (white at about 0.81 s top right, dark red-black at about 5.36 s top left). Brightness steady, no global pulse. No errors seen.",
+  "timing": {
+    "authored": "Steady: about 3364 particles alive (sum of rate x mean lifetime over 160 Enabled emitters). Floor/light rings size 0 -> 39.5 over about 1.2-1.6 s. Limb layers life about 2.04 s. Bursts: Main[1] 214 particles every 8 s, Main[2] 215 every 5 s. MoveScript period 2 pi = about 6.28 s, speed about 6 and 8 studs/s. Spin 3 degrees per frame.",
+    "observed": "Recorder clock (approximate). 18 s sheets; frame content constant in brightness and density; bursts high in frame at about 0.81 s (white, top right) and about 5.36 s (dark red-black, top left); orbiting swirl discs change position every sample, so their cycle is not resolved at 1.1 s sampling.",
+    "inferred": "The two high bursts fit the ts_ script bursts on Main[2] (right, 5 s) and Main[1] (left, 8 s) but the sheets do not prove the match. At 60 Hz the spin is about 180 degrees per second, one turn about 2 s, about 125 studs/s at the 40-stud radius. Combined burst pattern repeats every 40 s (LCM of 5 and 8)."
+  },
+  "loop": {
+    "entry": "none; steady layers are on from start, first script bursts at the first emitscript pass",
+    "cycle": "steady base with burst cycles of 8 s (Main[1]) and 5 s (Main[2]); attachment orbit about 6.28 s; spin about 2 s per turn at 60 Hz (inferred)",
+    "exit": "none; runs while the model exists"
+  },
+  "unresolved": [
+    "The emitscripts use their own Emit numbers (2, 10, 2, 200 / 2, 3, 10, 200), not the EmitCount attributes (2, 10, 2/3, 100)",
+    "3 not-Enabled emitters directly on Main[1] (ts_5, ts_6, ts_Dots) are fired by nothing: dormant",
+    "Spin rate depends on frame rate (3 degrees per task.wait)",
+    "SMOOTHSEQUENCE_Size attributes, meaning not confirmed",
+    "Sampling of about 1.1 s cannot resolve the orbit or the spin cycle"
+  ],
+  "particle_budget": {"layers": 171, "burst_particles": 429, "steady_particles_estimate": 3364},
+  "top_textures": [
+    "13778319879: 4x4 white blots and splats",
+    "13387960381: soft round dot",
+    "16503813045: 8x8 small fire puffs",
+    "12683695494: 8x8 dark smoke tufts",
+    "1525327413: smoky cloud",
+    "122460061985642: thin crescent arc"
+  ]
+}

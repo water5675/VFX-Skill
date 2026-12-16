@@ -1,0 +1,20 @@
+{
+  "key": "LQ-SAFE",
+  "display_name": "Safe aura",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/safe aura",
+  "counts": {"emitters": 31, "beams": 28, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "R6-style rig of transparent Parts (Head, Torso, Left/Right Arm, Left/Right Leg)", "carriers": "5 emitters on each of the 6 body parts, 1 Glow emitter on Torso/Glow; beams on Bottom attachments of each part, Torso/2[1] and Torso/1TopSymbol", "scripts": "none", "animation": "none", "other": "SpecialMesh x1; PointLight on Torso (brightness 3, range 5, white)"},
+  "entry_point": "none in place: all 31 emitters and 28 beams are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off); all shutdown cells are wide frames.",
+  "captures": ["evidence/ref/LQ-SAFE/b35_wide_steady.jpg", "evidence/ref/LQ-SAFE/b35_close_steady.jpg", "evidence/ref/LQ-SAFE/b35_wide_shutdown.jpg", "evidence/ref/LQ-SAFE/b35_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays, but the body is a fully blown-out white column with white vertical rays; no detail inside the silhouette is visible on the bright sky or floor in the sheets.",
+  "timing": {"authored": "Continuous; every particle lifetime 0.35-1 s; flame layers EmitDuration none, all Enabled", "observed": "Steady sheet (2.2 s) shows no change in the white mass; shutdown sheet: white mass falls to a small soft glow by about 0.35 s, the glow fades through about 0.75 s and is gone by about 0.8 s", "inferred": "No rhythm: constant emission with no phases"},
+  "loop": {"entry": "Startup sheet (b35_wide_startup, harness): thin wispy column in the first cell (+0.004 s), full white column by about +0.15-0.3 s", "cycle": "No visible cycle", "exit": "Shutdown sheet (harness): shrinks to a small glow within about 0.35 s, fading glow remains to about 0.75 s"},
+  "unresolved": ["beam Torso/1TopSymbol (tex 8285797183, width 7, 10 studs above torso) not identifiable in the sheets", "Beam texture ids 7673945506, 6045867277, 1849531275, 6091474388 not on the wall"],
+  "particle_budget": {"layers": 31, "burst_particles": 0, "steady_particles_estimate": 495},
+  "top_textures": ["10741166746 - spiky star burst", "4787159578 - splatter spark cloud", "8285438061 - white flame wisp", "8214517543 - radial shine burst", "7216852934 - small bright core burst", "1075864321 - empty on the wall page, not identified"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: glow by ~0.5 s -> ~0.35 s, gone ~0.9 -> ~0.8 s; removed claim that the first two shutdown cells show the close camera (all wide); startup sheet read (full column by ~0.15-0.3 s) and added to captures; steady claims unchanged."
+}

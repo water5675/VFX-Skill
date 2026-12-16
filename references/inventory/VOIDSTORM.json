@@ -1,0 +1,53 @@
+{
+  "key": "VOIDSTORM",
+  "display_name": "Void Storm (persistent dark storm ring)",
+  "category": "environmental",
+  "kind": "playable effect",
+  "instance_path": "Workspace/VoidStorm",
+  "counts": {"emitters": 206, "beams": 6, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "MainDebris3 part (4.12 stud cube) with Attachment (2 glows, 3.4 studs above the ring); 17 DebrisNN parts (3.29 x 0.99 x 1.65, 12 emitters each) on a flat ring of radius about 17.5 studs at one height; beamart attachments 2a -> 2b (3 pairs, 2 beams each)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "all parts unanchored, no welds: they fall out of the world in Play mode"
+  },
+  "entry_point": "emitters and beams authored Enabled=true (run on their own in Play mode while the parts stay in the world)",
+  "preview_setup": "anchored duplicate of VoidStorm cloned on the client; native Enabled playback filmed as steady, shutdown (all disabled) and startup (all enabled) segments; r13 sky + grey floor (wide, close 16 studs, top), r14 dark backdrop (side, low)",
+  "captures": [
+    "evidence/ref/VOIDSTORM/r13_wide_steady.jpg",
+    "evidence/ref/VOIDSTORM/r13_close_steady.jpg",
+    "evidence/ref/VOIDSTORM/r13_top_steady.jpg",
+    "evidence/ref/VOIDSTORM/r13_wide_shutdown.jpg",
+    "evidence/ref/VOIDSTORM/r13_wide_startup.jpg",
+    "evidence/ref/VOIDSTORM/r14_side_bg_dark_steady.jpg",
+    "evidence/ref/VOIDSTORM/r14_low_bg_dark_steady.jpg",
+    "evidence/ref/VOIDSTORM/r14_side_bg_dark_shutdown.jpg",
+    "evidence/ref/VOIDSTORM/r14_side_bg_dark_startup.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Runs as a steady loop from the anchored duplicate; startup and shutdown both clean. In r13_wide_steady the first ~0.3 s of cells look nearly identical (possibly repeated video frames, not confirmed).",
+  "timing": {
+    "authored": "all 206 emitters Enabled with continuous Rate; lifetimes 0.5 s (glows) and 1.35-2.03 s (ring); beams always on, TextureSpeed 0.1/0.15",
+    "observed": "startup: beams visible on the first frame, dark ring outline by 0.3 s, lightning from about 1.0 s, full density by about 1.4-1.6 s. Shutdown: beams gone at once, particles thin from 0.9 s, near gone 1.66 s, clear by 1.83 s",
+    "inferred": "ramp-in and fade-out both equal the ring lifetime (about 1.85 s); there is no authored rhythm, motion comes from rising, swirling particles and flickering lightning flipbooks"
+  },
+  "loop": {
+    "entry": "enable: beams pop in at once, particles fill the ring over about 1.5 s",
+    "cycle": "continuous; no global pulse, lightning squiggles flicker at random points every 0.1-0.3 s",
+    "exit": "disable: beams vanish at once, particles fade over about 1.8 s"
+  },
+  "unresolved": [
+    "EmitCount (255 on the glows, 1 elsewhere) and EmitDelay attributes on always-on emitters with no driver in place (inert here)",
+    "Debris65 and Debris90 sit at the same position (double density on one side)"
+  ],
+  "particle_budget": {"layers": 206, "burst_particles": 0, "steady_particles_estimate": 3373},
+  "top_textures": [
+    "619393574: photo cumulus cloud, soft edges",
+    "105900768863906: starry dust nebula cloud",
+    "13390196434: small lightning arc flipbook",
+    "9732664178: vertical lightning spark flipbook",
+    "101987908821349: streaky sparkle strip (beam)",
+    "121243243146587: thin S-curve light lines (beam)"
+  ]
+}

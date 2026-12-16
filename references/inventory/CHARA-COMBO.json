@@ -1,0 +1,69 @@
+{
+  "key": "CHARA-COMBO",
+  "display_name": "Chara two-hit sword combo (rig animation + SlashOne + SlashTwo)",
+  "category": "slash",
+  "kind": "composite preview",
+  "instance_path": "Workspace/ModelChara",
+  "counts": {"emitters": 96, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "CHARA-RIG (ModelChara/Rig, R6 + sword)",
+    "carriers": "CHARA-SLASH1 (ModelChara/SlashOne) and CHARA-SLASH2 (ModelChara/SlashTwo), static carriers placed 3.7-4.8 studs in front of the rig root; they do not follow the blade",
+    "scripts": "none in place; the preview is driven by the capture harness (lab:tools/_generated/StudyRunner.luau, S.chara)",
+    "animation": "Rig/AnimSaves/Chara Slashes converted to Motor6D transforms (no publishing), played once, not looped",
+    "other": "Made of three keys: CHARA-RIG + CHARA-SLASH1 fired at 0.467 s + CHARA-SLASH2 fired at 1.033 s (reconstructed cue times = first frame of peak sword-tip speed; no markers exist)"
+  },
+  "entry_point": "none in place: no script plays the animation and no marker fires the slashes",
+  "preview_setup": "Anchored-root duplicate of ModelChara cloned on the client; harness plays the animation and calls the plugin burst semantics on SlashOne when clip time >= 0.467 s and SlashTwo when >= 1.033 s. s01: whole combo at 1x from wide/front/side/top and wide at 0.25x (recorder clock, labels = clip time). s04: layer ladder at 0.25x over clip window 0.38-0.60 s, only SlashOne fires, cue at label +0.087 s (screen clock): L1 Slash, L2 + SpeedLine, L3 + Downward Impact, L4 + Star138/Fast Circle/Glowing Spiked Impact/Impact524/Shockwave, L5 all 48. s05: same ladder at 1x over clip 0.30-0.70 s (cue at label +0.167 s), L5 also on dark and light backdrops. s06: body only (no VFX) side/top at 0.25x and 11 frozen top poses at 0.417-0.500 and 1.000-1.067 s.",
+  "captures": [
+    "evidence/ref/CHARA-COMBO/s01_wide_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_front_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_side_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_top_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_wide_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L1_flipbook_only_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L2_speedlines_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L3_thrust_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L4_accents_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L5_all_layers_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L1_flipbook_only_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L3_flipbook_speedlines_thrust_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x_dark.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x_light.jpg",
+    "evidence/ref/CHARA-COMBO/s06_body_only_side_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s06_body_only_top_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_417_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_433_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_450_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_467_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_483_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_500_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_1_000_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_1_017_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_1_033_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_1_050_top.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_1_067_top.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "The reconstructed combo plays: each hit appears within one video frame of its cue as the blade crosses the front, two near-identical red bands along the same left-right line, residue of hit 1 still drifting when hit 2 fires. Pose sheets hold still (seek works). The last cell of several sheets shows the next segment or the rig reset (segment boundary, not effect).",
+  "timing": {
+    "authored": "Inside each slash: all layers EmitDelay 0 (one frame). Animation: contact 0.45-0.483 s and 1.017-1.067 s, holds 0.533-0.70 and 1.10-1.35 s.",
+    "observed": "s01_wide_slow_0_25x (clip time): hit 1 first seen +0.474 (cue 0.467), hit 2 +1.050 (cue 1.033); last specks of hit 2 about +1.64 s at 0.25x, +1.92 s in s01_wide_1x / s01_front_1x. s04_L5 (screen clock): first visible +0.114 (cue +0.087), band +0.175, ring +0.233, thin line to +0.409, residue to +0.815. s05_L5 1x: first +0.208 (cue +0.167), line to +0.505, orange squares to +0.911, specks to +1.106.",
+    "inferred": "Cue times 0.467 / 1.033 s come from peak tip speed, not from data; gap between hits 0.567 s."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "Real cue times in the original game are unknown (no markers, no driver)",
+    "Whether the game loops the clip (Loop=true) is unknown",
+    "SlashTwo's thrust travels toward +X while swing 2 travels toward -X (authored carrier axes); intent not confirmed"
+  ],
+  "particle_budget": {"layers": 96, "burst_particles": 154, "steady_particles_estimate": 0},
+  "top_textures": [
+    "71632384972173: thin crescent arc flipbook 4x4",
+    "13997926164: jagged flame-spike breakup flipbook",
+    "93738574134166: vertical speed-streak flipbook",
+    "137767644647791: spiky starburst flipbook 2x2",
+    "11858773923: pixelated smoke cloud flipbook",
+    "115761594211230: orange square, black glyph, glow"
+  ]
+}

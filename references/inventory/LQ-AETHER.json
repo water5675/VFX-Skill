@@ -1,0 +1,18 @@
+{
+  "key": "LQ-AETHER", "display_name": "Aura Aether (violet HUD-frame aura)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_Aether",
+  "counts": {"emitters": 11, "beams": 10, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy: HumanoidRootPart (transparent 2x2x1 part) plus 15 body MeshParts; layers sit on HumanoidRootPart and Attachment1/4/7/20", "carriers": "HumanoidRootPart (4 emitters, 10 beams, PointLight), Attachment20 at feet (4 emitters), Attachment1/4/7 (1 emitter each, 3-4 studs out at chest height)", "scripts": "none", "animation": "none", "other": "Beam attachments 2/3, 5/6, 8-15, 16/18 on the rig; beam textures 110811012355416 and 1803393098 are not on the texture wall"},
+  "entry_point": "none needed: all 11 emitters and 10 beams are authored Enabled and run on their own in Play mode",
+  "preview_setup": "Native loop on the original, anchored rig. steady sheets = native playback; shutdown/startup sheets = harness switching the emitters off/on (beams are not emitters, so they keep running)",
+  "captures": ["evidence/ref/LQ-AETHER/b29_wide_steady.jpg", "evidence/ref/LQ-AETHER/b29_close_steady.jpg", "evidence/ref/LQ-AETHER/b29_wide_shutdown.jpg", "evidence/ref/LQ-AETHER/b29_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own. Neighbouring auras (red/magenta tangle, orange flame) are in every frame, so the Aether has to be separated by what changes in the shutdown sheet; no breakage seen.",
+  "timing": {"authored": "Emitters have no EmitDuration; two Specs23 sparkle emitters carry EmitCount 50 with EmitDelay 2.15 s (but are Enabled at Rate 50, so they run continuously); lifetimes 0.1 to 1 s", "observed": "HUD frame and corner brackets flicker on and off frame to frame; violet beam fan holds steady for the whole 2.2 s; yellow plus sparkles pop in at random places every few tenths of a second", "inferred": "Short lifetimes (0.1-0.5 s) on the frame layers give the jittery hologram flicker; the effect has no longer period"},
+  "loop": {"entry": "startup sheet (b29_wide_startup): first cell (0.02 s) shows only the fan, the white HUD frame and yellow sparkles are back from about 0.15 s; from the shutdown sheet the frame, brackets and sparkles are emitter-driven and the fan is beam-driven", "cycle": "no authored cycle; continuous flicker at 0.1-1 s lifetimes", "exit": "Harness-driven: in the shutdown sheet the white frame thins to a faint violet outline by about +0.36 s and is gone by about +0.75 s, the sparkles are gone by about +0.5 s; the violet beam fan stays through +1.2 s because beams were not switched off"},
+  "unresolved": ["EmitCount / EmitDelay on Specs23 emitters that are also Enabled (which one wins in the original is not shown)", "Beam textures 110811012355416 and 1803393098 not on the wall (not viewed)"],
+  "particle_budget": {"layers": 11, "burst_particles": 101, "steady_particles_estimate": 90},
+  "top_textures": ["17837655315 white HUD square frame", "12364122981 four corner brackets", "13448020277 4x4 four-point sparkle star", "134660140543497 4x4 broken ring flipbook", "17842357017 thin HUD label panel", "9997556038 soft round dot"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: frame and sparkles gone by +0.36 s -> frame faint outline at 0.36 s, gone by ~0.75 s, sparkles ~0.5 s; startup sheet now read (frame and sparkles from ~0.15 s) and added to captures; steady claims not affected."
+}

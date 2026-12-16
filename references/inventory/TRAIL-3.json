@@ -1,0 +1,44 @@
+{
+  "key": "TRAIL-3",
+  "display_name": "Trail Pack / Part[2] (rainbow gradient ribbon)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[2]",
+  "counts": {"emitters": 2, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[2] (7.17 x 1 x 2, Transparency 1, Anchored, upright) holds both Trails; Attachment[4] (local X +0.262) holds both emitters. Attachments on the part's X axis: +3.185, -3.185, 0, +0.262, -3.729, -1.734, 0. Trails reference 'Attachment' by name only; the candidate pairs are +-3.185 (6.37 studs wide) and -3.729/-1.734 (2 studs wide, offset to one side).",
+    "scripts": "Trail Pack/Part[2]/Script (lab:dumps/scripts/Trail_Pack/58_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Trail texture 18919601682 is pre-coloured (magenta/cyan/white strip)"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-3/b21_wide_steady.jpg",
+    "evidence/ref/TRAIL-3/b21_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: the ribbon runs white-yellow at the head, through green-cyan, to violet at the tail, with white star sparkles and small outlined puffs along it. Clearest single read in the pack on the grey floor.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s, colour gradient over the trail #ff0000 -> #ffb300 (0.39) -> #2142ff (0.79) -> #aa55ff (1); emitters rate 45, life 0.4-1.5 s and 0.9 s; mover 3 rad/s.",
+    "observed": "Recorder clock. Continuous; the head-to-tail colour order stays fixed while the ribbon moves; pose repeats about every 2.2 s (close 2.47 s vs 4.74 s).",
+    "inferred": "Trail Color is sampled along the trail age, so the gradient reads as a fixed head-to-tail rainbow regardless of speed."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pair not resolvable",
+    "phase=first attribute on both emitters; EmitCount 20 / EmitDelay 0 attributes unused (Enabled)",
+    "Spec1 texture 18919902168 is blank on wall page 15"
+  ],
+  "particle_budget": {"layers": 4, "burst_particles": 0, "steady_particles_estimate": 83},
+  "top_textures": [
+    "18919601682: pre-coloured magenta-cyan spiky strip",
+    "18919770734: 4x4 outlined cloud puffs breaking up",
+    "18919902168: not viewed (blank on wall page 15)"
+  ]
+}

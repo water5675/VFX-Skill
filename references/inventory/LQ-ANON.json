@@ -1,0 +1,18 @@
+{
+  "key": "LQ-ANON", "display_name": "Aura Anon (theatre masks, playing cards and laughter text)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_Anon",
+  "counts": {"emitters": 36, "beams": 0, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy; 15 body MeshParts carry two outline emitters each", "carriers": "15 body parts (2 emitters each = 30), HumanoidRootPart/Faces (2 emitters), Cards (1), Particle (3), HumanoidRootPart/Light attachment (PointLight)", "scripts": "none", "animation": "none", "other": "none"},
+  "entry_point": "none needed: all 36 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off (3.2 s sheet)",
+  "captures": ["evidence/ref/LQ-ANON/b33_wide_steady.jpg", "evidence/ref/LQ-ANON/b33_close_steady.jpg", "evidence/ref/LQ-ANON/b33_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own: white smoky outline along the body edges, white happy and sad masks and cards drifting around the figure, small sparkle stars, and 'HAHA' and 'HIHI' text trails. Everything is white; pink hearts in the frame belong to another aura.",
+  "timing": {"authored": "No EmitDelay or EmitDuration; lifetimes: outline 0.2-0.4 s, masks 1-2 s, cards 1-3 s, laugh text 3 s, star 1 s", "observed": "Masks rise with a slow wobble and fade in about 1.5 s; cards tumble down; the HAHA/HIHI text appears at the hand side after about +1.1 s of the close sheet", "inferred": "Laugh text lifetime 3 s sets the slowest layer, so full density needs about 3 s"},
+  "loop": {"entry": "startup sheet not opened", "cycle": "no authored cycle; constant icon emission", "exit": "Harness-driven: body outline gone by about +0.22 s; masks and stars gone by about +1.0 s; the last falling cards go by about +2.2 s; the laugh text is last and is gone by about +2.7 s of the 3.2 s sheet"},
+  "unresolved": ["Whether the laugh text sprites are meant to read as words from the side camera (only legible in close view)"],
+  "particle_budget": {"layers": 36, "burst_particles": 0, "steady_particles_estimate": 477},
+  "top_textures": ["84383250905137 glowing happy theatre mask", "139500264709395 glowing sad theatre mask", "85877768465936 2x2 four playing cards", "92034245163777 HAHA text sprite", "97624449546939 HIHI text sprite", "7216849325 small four-point star"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: masks/cards/stars gone ~0.9 s -> masks and stars ~1.0 s, cards to ~2.2 s; laugh text gone 2.5 -> ~2.7 s; outline ~0.22 s and close-sheet laugh text from ~1.1 s unchanged."
+}

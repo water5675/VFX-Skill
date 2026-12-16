@@ -1,0 +1,63 @@
+{
+  "key": "CHARA-SLASH1",
+  "display_name": "Chara Slash One (first hit of the two-hit sword combo)",
+  "category": "slash",
+  "kind": "playable effect",
+  "instance_path": "Workspace/ModelChara/SlashOne",
+  "counts": {"emitters": 48, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "ModelChara/Rig (CHARA-RIG): R6 rig with sword MeshPart; the slash is placed for its first swing",
+    "carriers": "SlashOne root Part (1 stud, at the rig root) with child Attachment at local (-4.39, 0.01, -1.15) = 4.40 studs in front of the HumanoidRootPart, 0.85 right, 0.30 up, normal tilted 8.5 deg (holds the Slash flipbook); SlashPartThree (6x1x1, Transparency 1, centre 4.76 studs in front of the root, rolled +7.5 deg about the forward axis) with Attachment (23 emitters), Attachment2 (11) and 2 emitters on the part; SlashPartTwo (1x12x1, same line turned 90 deg so its Top face points along the cut, toward the rig's +X) with Attachment (11 Downward Impact emitters)",
+    "scripts": "none (no ModelChara scripts in lab:dumps/scripts; no driver in the place)",
+    "animation": "Rig/AnimSaves/Chara Slashes (KeyframeSequence, no markers, nothing plays it)",
+    "other": "18 textures; all 48 emitters LockedToPart; 1 attribute _vfxEditorScale=1.8 on 4 pixel-smoke emitters"
+  },
+  "entry_point": "none in place: all emitters are disabled bursts (EmitDelay 0 or unset, EmitDuration 0 or unset) and no script or animation marker fires them",
+  "preview_setup": "Harness burst with the plugin semantics (each emitter Emit(EmitCount) at EmitDelay 0). r19 sheets filmed from an anchored duplicate of ModelChara cloned on the client (rig in rest pose, close view, 1x and 0.25x). b1 sheets are the first pass from the originals (wide/close/front/close slow). In CHARA-COMBO sheets the same SlashOne fires at the reconstructed cue 0.467 s of the rig animation.",
+  "captures": [
+    "evidence/ref/CHARA-SLASH1/r19_close.jpg",
+    "evidence/ref/CHARA-SLASH1/r19_close_peak.jpg",
+    "evidence/ref/CHARA-SLASH1/r19_close_slow.jpg",
+    "evidence/ref/CHARA-SLASH1/r19_close_slow_peak.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_wide.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_wide_peak.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_front.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_front_peak.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_close.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_close_peak.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_close_slow.jpg",
+    "evidence/ref/CHARA-SLASH1/b1_close_slow_peak.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L1_flipbook_only_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L2_speedlines_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L3_thrust_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L4_accents_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s04_L5_all_layers_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L1_flipbook_only_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L3_flipbook_speedlines_thrust_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x_dark.jpg",
+    "evidence/ref/CHARA-COMBO/s05_L5_all_layers_1x_light.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays cleanly from the anchored duplicate: a red horizontal cut band with a dark core and long streaks, a spiked starburst, a white shock ring, then a thin hot line, grey pixel smoke, red dots and orange glyph squares. Peak shape varies between passes (b1 close shows four long crossing rays, r19 close a broad soft red smear first), consistent with the random rotation/spread of the accent layers.",
+  "timing": {
+    "authored": "Everything fires on one frame (EmitDelay 0 or unset). Lifetimes: Star138 big flash 0.05 s, Glowing Spiked Impact 0.07, SpeedLine 0.115-0.2, Slash flipbook 0.15, Downward Impact 0.2-0.55, Fast Circle 0.235/0.35, Impact524/Shockwave 0.1-0.4, Shards 0.435, Specs 0.44-1.1, pixel smoke 0.6-0.85. Longest possible particle 1.1 s.",
+    "observed": "r19_close (screen clock, t=0 at fire): visible at +0.010 s; brightest frame +0.08 s (index peakTime; slow pass +0.043 s); band thins to one hot line by +0.21 s; smoke, dots and squares to +0.58 s; last specks +0.713 s; clear at +0.783 s. s04_L5 (cue at +0.087): first visible +0.114, band +0.175, ring +0.233, line to +0.409, last residue +0.815.",
+    "inferred": "Shape: one-frame whiteout, ~0.15 s of band, ~0.15 s of thin line, ~0.5 s of sparse residue. In the combo the hit lands at the reconstructed cue 0.467 s (peak blade speed)."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "_vfxEditorScale=1.8 on Pixel topleft Burst (Attachment2, 30 fps) and the three pixel burst 3132 emitters: recorded, not interpreted",
+    "No cue exists in the place: the 0.467 s fire time is reconstructed from the sword path, not authored",
+    "Why the r19 and b1 peak frames differ in shape (random spread vs. other cause) is not confirmed"
+  ],
+  "particle_budget": {"layers": 48, "burst_particles": 77, "steady_particles_estimate": 0},
+  "top_textures": [
+    "71632384972173: thin crescent arc flipbook 4x4",
+    "13997926164: jagged flame-spike breakup flipbook",
+    "93738574134166: vertical speed-streak flipbook",
+    "137767644647791: spiky starburst flipbook 2x2",
+    "13903581452: four-point star glint",
+    "115761594211230: orange square, black glyph, glow"
+  ]
+}

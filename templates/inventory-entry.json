@@ -1,0 +1,42 @@
+{
+  "_schema": "Inventory entry for one effect (same fields as references/inventory/<KEY>.json, plus meshes/decals counts and asset ids for our own effects). Replace every <...> value; keep keys. Use \"\" or [] when a field does not apply, never delete it. Paths are package-relative.",
+  "key": "<EFFECT-KEY, e.g. DEMO-SLASH>",
+  "display_name": "<human name and one-line description>",
+  "category": "<slash | impact | explosion | aura | orb | projectile | trail | beam | ground | charge | ultimate | environmental | container | other>",
+  "kind": "<playable effect | data container>",
+  "instance_path": "<where the template lives, e.g. ReplicatedStorage/VFXSkill/Effects/MyEffect, or the module path>",
+  "source_module": "<examples/Demo<Name>.luau or the game module that builds it>",
+  "counts": {"emitters": 0, "beams": 0, "trails": 0, "lights": 0, "meshes": 0, "decals": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "<rig type and parts used, or none>",
+    "carriers": "<carrier parts / attachments with offsets from the root and why they sit there>",
+    "scripts": "<modules required: VFXKit, VFXAssets, VFXAnim ...>",
+    "animation": "<AnimationTrack id + markers, VFXAnim clip, or none>",
+    "other": "<lighting assumptions, sounds, attributes that matter>"
+  },
+  "assets": [
+    {"name": "<A.T name or mesh name>", "id": "<rbxassetid number>", "source": "<own library | new | reference pack>", "verified_by": "<sheet path that shows it rendering>"}
+  ],
+  "entry_point": "<exact call that plays it, e.g. Demo.play({ speed = 1, quality = 3 })>",
+  "preview_setup": "<how the sheets were produced: VFXCapture.film spec, stage, isolate, backdrops>",
+  "captures": [
+    "<evidence/demos/<KEY>/<batch>_<label>.jpg, every sheet actually opened>"
+  ],
+  "coverage": "<Original playback observed | Reconstructed preview observed | Structure inspected | Playback blocked>",
+  "test_result": "<one or two sentences: did it play, cleanup, anything broken or odd>",
+  "timing": {
+    "authored": "<cue times, delays, lifetimes from the module>",
+    "observed": "<first visible, peak, readable, last residue, clear; with sheet and clock type>",
+    "inferred": "<phase structure in words>"
+  },
+  "loop": {"entry": "<persistent effects only>", "cycle": "<persistent effects only>", "exit": "<persistent effects only>"},
+  "unresolved": [
+    "<open questions, unverified claims>"
+  ],
+  "particle_budget": {"layers": 0, "burst_particles": 0, "steady_particles_estimate": 0},
+  "estimate": {"peakParticles": 0, "screenArea": 0, "maxLifetime": 0, "source": "Kit.estimate(root) at quality 3 (upper bound)"},
+  "score": {"verified_subtotal": 0, "available_weight": 0, "unscored": [], "scorecard": "<path>"},
+  "top_textures": [
+    "<id or A.T name>: <3-6 word description>"
+  ]
+}

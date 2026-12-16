@@ -1,0 +1,43 @@
+{
+  "key": "LQ-THUND",
+  "display_name": "Aura_Thund",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_Thund",
+  "counts": {"emitters": 5, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts)",
+    "carriers": "five attachments on HumanoidRootPart, one emitter each, stacked vertically from 2 studs below the root to 2 above: asap (-2), petir (-1), blink (0), tengkorak (+1), danger (+2)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "none"
+  },
+  "entry_point": "none needed: all 5 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 26 studs, close camera 11 studs; 2.2 s real time per steady sheet. The shutdown sheet (3.2 s) is harness-driven. Other auras (purple one on the left, fire, wings, clock ring) share the frame.",
+  "captures": [
+    "evidence/ref/LQ-THUND/b27_wide_steady.jpg",
+    "evidence/ref/LQ-THUND/b27_close_steady.jpg",
+    "evidence/ref/LQ-THUND/b27_wide_shutdown.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: white curly wisps and small sparkle crosses around the legs and torso and a pale warning-triangle icon above the head. All layers are small and thin; at 26 studs the effect is hard to pick out from the neighbours. The skull layer (0.3 per s) was not seen in the sheets.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; lifetimes 2 s (asap), 3.5 s (blink), 3 s (danger), 5 s (petir), 7 s (tengkorak); rates 10, 7, 1, 9 and 0.3 per s.",
+    "observed": "Steady with no beat over 2.2 s; the warning triangle was seen on screen for most of the close sheet (about 1.4 s or more at a time). On shutdown the leg wisps thin out from about +0.9 s and are mostly gone by about +1.5 to +2 s (b batch, approximate).",
+    "inferred": "Fade-out time follows the 2-7 s lifetimes and the transparency curves (petir is fully transparent from 78 % of its 5 s life)."
+  },
+  "loop": {
+    "entry": "Not read: the startup sheet was not opened.",
+    "cycle": "Continuous and slow: low rates with long lives, so the picture changes gradually; no visible loop seam in 2.2 s.",
+    "exit": "Harness-driven: gone in about 2 s."
+  },
+  "unresolved": ["LightInfluence 1 on all five layers: whether this dims them in shade was not tested", "The tengkorak layer (0.3 per s, 7 s) never appears in the sheets"],
+  "particle_budget": {"layers": 5, "burst_particles": 0, "steady_particles_estimate": 95},
+  "top_textures": [
+    "14197120140: white puff / flower smoke flipbook 4x4",
+    "12800312727: thin wisp squiggles flipbook 4x4",
+    "17426863133: warning-triangle icons flipbook 4x4",
+    "14590086212: four-point glint flare",
+    "12800350244: skull flipbook 4x4"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "key": "ICESHOT-2",
+  "display_name": "Ice shot 2 (copy of ICESHOT-1, offset in time and place)",
+  "category": "projectile",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Model/ShotEf1",
+  "counts": {
+    "emitters": 64,
+    "beams": 0,
+    "trails": 0,
+    "lights": 0,
+    "scripts": 0
+  },
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part '.' 7 x 7 x 36.45 at (-19.2, 13.3, -345), Transparency 1, 6 stream layers on its Back face; Attachment at local (0, 0, -17.1) = muzzle, world z -362, 17 layers incl. the Enabled Sigil; part Ice4 (unanchored in the original) with Ice4/1 at (-18.9, 11, -285) (30 impact layers) and Ice4/Smoke at (-18.9, 13.4, -287) (11 mist layers). Muzzle-to-impact about 77 studs along +z. Same layer set as ICESHOT-1.",
+    "scripts": "none (no lab:dumps/scripts folder for Model)",
+    "animation": "",
+    "other": "Identical to ICESHOT-1 except carrier positions and EmitDelay; part of ICE-BARRAGE"
+  },
+  "entry_point": "none in place: only the Sigil is authored Enabled; the 63 other layers carry EmitCount with EmitDelay 0.3 s (part and muzzle, 23 layers) and 0.32 s (Ice4 impact and mist, 41 layers)",
+  "preview_setup": "anchored duplicate of Workspace/Model/ShotEf1 cloned on the client (Ice4 is unanchored in the original); capture harness fired every EmitCount at its EmitDelay (plugin semantics); the Enabled Sigil ran natively. r10 close sheet (56 studs); b10 filmed from the original while its impact part was falling.",
+  "captures": [
+    "evidence/ref/ICESHOT-2/r10_close.jpg",
+    "evidence/ref/ICESHOT-2/b10_close.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays like ICESHOT-1 with a 0.3 s offset; orb, stream, shards and glints all present in r10. In b10 the orb sits lower in frame (original Ice4 falling, artefact).",
+  "timing": {
+    "authored": "Two cues: 0.3 s for the 23 part and muzzle layers (EmitDuration absent), 0.32 s for the 41 impact and mist layers (EmitDuration 0). Lifetimes as ICESHOT-1 (0.058-3.35 s). Sigil steady: life 1.17 s, rate 17.2.",
+    "observed": "Screen clock (r10 close). Nothing before 0.3 s except the duplicate's sigil fading in; small white flash at the muzzle at 0.315 s; orb and stream at 0.346-0.377 s; sparkles at 0.68 s; residue gone by about 1.6 s. b10 (recorder clock): muzzle flash 0.291-0.323 s, orb 0.323-0.39 s.",
+    "inferred": "Same internal rhythm as ICESHOT-1 shifted by 0.3 s; the 0.02 s impact offset is below the sheet sampling and is not visible."
+  },
+  "loop": {
+    "entry": "",
+    "cycle": "",
+    "exit": ""
+  },
+  "unresolved": [
+    "TimeScale_Start/End/Duration on every Ice4 layer (0.0552, 0.13, 0.1) - not confirmed",
+    "Size_Curve, Transparency_Curve, Size_End=20, SMOOTHSEQUENCE_Size on the Ice4/1 ring layers",
+    "EmitType=attribute on particle13, particle15, particle2, particle6, particle8",
+    "Amount=0 on Images/171443688123846323, Images/e2, SparksLinger x2, Starts",
+    "BaseEmitCount=3.38, BaseRate=12.7 on smh",
+    "particle16 authored Transparency const -50; its visual effect is not confirmed",
+    "Sigil also carries EmitCount 3; whether any driver ever bursts it is not confirmed",
+    "Sheet sampling (0.3-0.45 s after the first 0.4 s) is too coarse to time the impact start exactly"
+  ],
+  "particle_budget": {
+    "layers": 64,
+    "burst_particles": 568,
+    "steady_particles_estimate": 20
+  },
+  "top_textures": [
+    "17334135713: tiny off-centre soft dot",
+    "17323225068: 4x4 spiky frost ring burst",
+    "75751709312199: blue rune magic circle",
+    "127136593142768: jagged radial white starburst",
+    "10198439352: 4x4 spiky star bursts",
+    "138231890129613: 4x4 white puff clouds"
+  ]
+}

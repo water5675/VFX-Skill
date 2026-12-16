@@ -1,0 +1,45 @@
+{
+  "key": "TRAIL-6",
+  "display_name": "Trail Pack / Part[5] (camera-facing magenta blade band with edge lines)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[5]",
+  "counts": {"emitters": 1, "beams": 0, "trails": 4, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[5] (9 x 1 x 2, Transparency 1, Anchored, upright) at Y 15.1 (15 studs above the others) holds the emitter and all 4 Trails. Named attachments resolve fully: l1 (+4), l2 (+3), r2 (-3), r1 (-4), M (0) on the part's X axis. Edge trails l1->l2 and r1->r2 are 1 stud wide; band trails l2->r2 are 6 studs wide.",
+    "scripts": "Trail Pack/Part[5]/Script (lab:dumps/scripts/Trail_Pack/96_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Band textures 18734775448 and 18734793824 are blank on wall page 14; edge trails have no texture"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-6/b22_wide_steady.jpg",
+    "evidence/ref/TRAIL-6/b22_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a wide white band with pink-violet interior marks and pink rims, high in the air; when it turns edge-on to the camera it separates into three thin parallel white-pink lines. One end shows a hard square cut in the close sheet.",
+  "timing": {
+    "authored": "All 4 Trails Lifetime 1 s, FaceCamera on, LightEmission 1, Brightness 10, WidthScale 0:1 1:0, MinLength 0.1; edge trails TextureLength 0.1, band trails TextureLength 5; Spec1 rate 45, life 0.4-1.5 s; mover 3 rad/s.",
+    "observed": "Recorder clock. Full band at 0.52-0.75 s, splits into thin lines at 1.05-1.62 s, single thin streak at 1.92-2.19 s, full band again at 2.75 s and 4.72 s: the view cycle repeats about every 2.0-2.2 s.",
+    "inferred": "FaceCamera turns each segment toward the camera, but the attachment spacing still sets the strip width, so the band only looks full where the orbit crosses the view; the three strands are the edge trails and band separating when foreshortened."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed band/lines cycle about 2.0-2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Why the band end shows a square cut (WidthScale 1 at the head end is one candidate)",
+    "phase=first on Spec1; EmitCount 20 / EmitDelay 0 attributes unused",
+    "Band textures 18734775448 / 18734793824 not viewed (blank on the wall)"
+  ],
+  "particle_budget": {"layers": 5, "burst_particles": 0, "steady_particles_estimate": 43},
+  "top_textures": [
+    "10953167939: small soft glow dot",
+    "18734775448: not viewed (blank on wall page 14)",
+    "18734793824: not viewed (blank on wall page 14)"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b22_close_steady; no claim changed (full band 0.52-0.75 s, thin lines 1.05-1.62 s, single streak 1.92-2.19 s, full band at 2.75 s and 4.72 s, square end at 0.52-0.75 s and 2.75 s all still match)."
+}

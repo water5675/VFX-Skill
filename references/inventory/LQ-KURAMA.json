@@ -1,0 +1,17 @@
+{
+  "key": "LQ-KURAMA", "display_name": "Aura Kurama (violet-to-red lightning tangle)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura Kurama",
+  "counts": {"emitters": 17, "beams": 6, "trails": 0, "lights": 2, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy: HumanoidRootPart plus 15 MeshParts", "carriers": "HumanoidRootPart (6 emitters, 6 beams), Attachment1 at -3.25 studs below the root, i.e. at the feet (3 emitters, 2 PointLights), Attachment2 at -2.16 (8 emitters)", "scripts": "none", "animation": "none", "other": "Beams use texture 18952237905 and attachments Attachment3 to 9; EmitType=attribute on the two Circle emitters (unresolved)"},
+  "entry_point": "none needed: all 17 emitters and 6 beams are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig. steady sheets = native playback; shutdown = harness switches emitters off (beams are not emitters)",
+  "captures": ["evidence/ref/LQ-KURAMA/b30_wide_steady.jpg", "evidence/ref/LQ-KURAMA/b30_close_steady.jpg", "evidence/ref/LQ-KURAMA/b30_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own; dense red and violet tangle with large four-point stars. Wide sheets show other auras in frame. No breakage seen.",
+  "timing": {"authored": "Most layers have no EmitDelay/EmitDuration; Aura2 has EmitDelay 0.4 s with EmitDuration 2 s and Rate 100; Flame 16850891267 has EmitDuration 1 s; lifetimes 0.1 to 2 s", "observed": "Tangle is erratic frame to frame with no visible period; big four-point stars appear every ~0.3-0.5 s in the close sheet", "inferred": "Most layers live under 0.8 s, so the shape rewrites itself several times per second; the four 15828867903 smoke layers (1-2 s) give the slow background"},
+  "loop": {"entry": "startup sheet not opened", "cycle": "no authored cycle; continuous chaotic churn", "exit": "Harness-driven: in the shutdown sheet the tangle collapses to a few red scraps by about +0.45 s and is gone by about +0.9 s; the 1-2 s smoke is the longest tail"},
+  "unresolved": ["EmitType=attribute on the Circle emitters", "Aura2 EmitDelay/EmitDuration while Enabled", "Textures 14687560696, 16860267787 and 10205180639 render blank on the wall (not viewed)"],
+  "particle_budget": {"layers": 17, "burst_particles": 73, "steady_particles_estimate": 126},
+  "top_textures": ["17061926066 four-point star with dark centre", "16009847884 bright four-point star", "15828867903 4x4 small cloud puffs", "11517935503 4x4 blobby flame shards", "16021249467 4x4 thin wavy tendrils", "95424096298889 4x4 jagged zigzag lightning"]
+}

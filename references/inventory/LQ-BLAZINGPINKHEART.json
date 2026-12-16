@@ -1,0 +1,20 @@
+{
+  "key": "LQ-BLAZINGPINKHEART",
+  "display_name": "Aura Blazing Pink Heart",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_BlazingPinkHeart",
+  "counts": {"emitters": 61, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "R15 rig, 15 body MeshParts, all used as emitter carriers", "carriers": "Head 3 emitters; UpperTorso, LowerTorso, both upper/lower arms, hands, upper/lower legs and feet 4 each; HumanoidRootPart/Attachment at feet (y -2.7) 2", "scripts": "none", "animation": "none", "other": "no light, no beams"},
+  "entry_point": "none in place: all 61 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off).",
+  "captures": ["evidence/ref/LQ-BLAZINGPINKHEART/b37_wide_steady.jpg", "evidence/ref/LQ-BLAZINGPINKHEART/b37_close_steady.jpg", "evidence/ref/LQ-BLAZINGPINKHEART/b37_wide_shutdown.jpg", "evidence/ref/LQ-BLAZINGPINKHEART/b37_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays. Outlined pink hearts of several sizes rise and drift up from the rig area with a small pink wisp cluster at the base. In the sheets the rig reads as small grey blocks, not a standing figure, so how the aura wraps the limbs cannot be judged.",
+  "timing": {"authored": "Continuous; heart lifetimes 0.3-1.3 s, smoke 0.2-1 s; rates 5-15 per emitter; EmitCount/EmitDuration attributes (30 / 9, 0) also present", "observed": "Steady sheet (2.2 s): hearts continuously rise and cluster, with a few larger hearts peaking at about 0.8 s and 1.2 s; shutdown sheet (1.5 s): hearts thin from about 0.4 s, last heart gone by about 0.8 s, wisps gone by about 1.2 s", "inferred": "None beyond the lifetimes"},
+  "loop": {"entry": "Startup sheet (b37_wide_startup, harness): empty to about +0.14 s, first pink spark at about +0.27 s, first hearts at about +0.4 s, full heart cluster by about +1.0 s", "cycle": "Hearts rise and fade continuously; no repeat pattern visible", "exit": "Shutdown sheet (harness): last heart disappears by about 0.8 s; base wisps stay until about 1.2 s"},
+  "unresolved": ["EmitCount 30 and 9 with Rate on emitters that are Enabled", "EmitDuration 0 on 17 emitters"],
+  "particle_budget": {"layers": 61, "burst_particles": 0, "steady_particles_estimate": 230},
+  "top_textures": ["71361577926659 - 4x4 outlined hearts growing in size", "14066311352 - 4x4/8x8 faint dot sparkle frames", "16867567145 - 4x4 white torn smoke wisps", "9997556038 - soft round dot"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; no existing claim changed (steady heart peaks ~0.8/1.2 s, shutdown last heart ~0.8 s hold); added startup observation (first spark ~0.27 s, hearts ~0.4 s, full ~1.0 s) and the startup sheet to captures; could not confirm exact end of base wisps in shutdown (~1.2 s) because they are tiny."
+}

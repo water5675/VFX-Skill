@@ -1,0 +1,68 @@
+{
+  "key": "FIREBALL",
+  "display_name": "Fireball",
+  "category": "projectile",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Fireball",
+  "counts": {"emitters": 9, "beams": 0, "trails": 1, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Fireball Part (22.797 studs cube, Transparency 1, unanchored, centre 11.4 studs up) holding the Trail; Attachment F at the part centre holding all 9 emitters; two trail Attachments at +-18.8 studs on the part's X axis",
+    "scripts": "none (no Fireball folder in lab:dumps/scripts); no mover",
+    "animation": "",
+    "other": "7 textures, 4 emitters use 4x4 or 8x8 flipbooks"
+  },
+  "entry_point": "none in place: emitters and Trail are authored Enabled, but the part is unanchored and falls out of the world in Play mode, and nothing moves it",
+  "preview_setup": "Anchored duplicate cloned on the client (same instances, Anchored changed). r12 and r12x (two takes of the same run, screen clock): steady wide 51 / close 23 / side 44 studs, wide shutdown and wide startup, duplicate standing still; its lower flames touch the baseplate, consistent with the authored centre height of 11.4 studs (not confirmed that the duplicate kept that position). s11-s13 (lab:tools/_generated/StudyRunner.luau S.fireball): the study moved the duplicate itself along the part's own axes on a straight path centred 60 studs up, then held it still for 0.9 s: -Z, +Z (200 studs) and +Y, -Y (160 studs, so +Y starts and -Y ends 20 studs below the floor) at 100 studs/s seen from a fixed side camera (FOV 60, distance = path length x 0.62 + 40); -Z from behind and from ahead (70 studs), chase cam; -Z at 40, 60, 160 studs/s; plus a 2 s static hold at 40 studs. No +X or -X move was filmed.",
+  "captures": [
+    "evidence/ref/FIREBALL/r12_wide_steady.jpg",
+    "evidence/ref/FIREBALL/r12_close_steady.jpg",
+    "evidence/ref/FIREBALL/r12_side_steady.jpg",
+    "evidence/ref/FIREBALL/r12_wide_shutdown.jpg",
+    "evidence/ref/FIREBALL/r12_wide_startup.jpg",
+    "evidence/ref/FIREBALL/r12x_wide_steady.jpg",
+    "evidence/ref/FIREBALL/r12x_close_steady.jpg",
+    "evidence/ref/FIREBALL/r12x_side_steady.jpg",
+    "evidence/ref/FIREBALL/r12x_wide_shutdown.jpg",
+    "evidence/ref/FIREBALL/r12x_wide_startup.jpg",
+    "evidence/ref/FIREBALL/s13_static_2s_side.jpg",
+    "evidence/ref/FIREBALL/s11_moving_-Z_100_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s11_moving_Z_100_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s11_moving_Y_100_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s11_moving_-Y_100_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s12_moving_-Z_from_behind.jpg",
+    "evidence/ref/FIREBALL/s12_moving_-Z_from_ahead.jpg",
+    "evidence/ref/FIREBALL/s12_moving_-Z_chase.jpg",
+    "evidence/ref/FIREBALL/s12_moving_-Z_40_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s13_moving_-Z_60_studs_s_side.jpg",
+    "evidence/ref/FIREBALL/s13_moving_-Z_160_studs_s_side.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "The anchored duplicate plays as a yellow-orange fire ball (pale body about 25 studs, flame mass about 38-40, spike tips about 50-60 studs across) with a jaw-like zig-zag flame band, radiating spikes and a faint rainbow ring; startup and shutdown both work and are clean. Standing at its authored height the lower flames are cut flat by the floor (r12 wide and side); moved, it leaves a short wispy flame tail; on -Y (and at the start of +Y) the ball is cut flat by the floor.",
+  "timing": {
+    "authored": "Persistent: all emitters Enabled; lifetimes 0.3-1 s (Upwards impact 3 0.3-0.4 s, 3D Circle and Filled circle 0.5 s, Fire32/Fire38/Wind39 0.5-1 s, Flare170New and Spec19 1 s); Trail lifetime 0.5 s.",
+    "observed": "Screen clock, two takes (r12, r12x) agree within about 0.03 s. Startup: nothing at 0.02 s; at 0.15-0.17 s a pale flame blob with spikes; at 0.28-0.30 s a pale disc with a flame rim and spikes but no teeth band; teeth band appears at 0.42-0.43 s; full read by about 0.55 s. Shutdown: full to about 0.23-0.25 s; teeth band fades 0.25-0.36 s; a plain pale disc alone at 0.40-0.43 s; disc gone by 0.49-0.50 s leaving scattered orange specks and faint swoosh arcs; empty by 0.73-0.83 s. Steady: stable over 2.2 s (and 2.9 s static) with flicker from the flipbooks and spikes every few frames; no pulse. Moving: the tail is there from the first frames; after the stop (2.0 s at 100 studs/s, 1.5 s at 160, 2.75 s at 40) the visible tail is gone within about 0.15-0.2 s. Visible tail at the side view: orange flame footprint along the path stationary about 50-60 studs, moving 52-63 (40 studs/s), 57-66 (60), 69-77 (100), 82-100 (160); measured from the flame ball's trailing edge, the faintest wisps reach about 17 studs at 40 studs/s, 19 at 60, 55 at 100 and 75 at 160 (single-frame reads), i.e. about 0.4, 0.5, 1.4 and 2 flame-ball widths.",
+    "inferred": "Stud values use the side camera geometry from StudyRunner (FOV 60), cross-checked by the 200-stud move spanning 212 px at 164 studs. The visible tail is about speed x 0.15-0.3 s for the orange flames and speed x 0.5 s for the faintest wisps, shorter than the authored lifetimes (0.5-1 s) because Wind39 and Fire32 #1 are already half transparent by about 0.2 and 0.35 of their life and the Trail fades fully by 0.7 of its 0.5 s. The teeth band arriving about 0.27 s after the pale disc at startup and leaving before it at shutdown suggests the 3D Circle 8x8 flipbook shows the teeth only in its middle frames, with the disc being Filled circle; flipbook frames not inspected, not confirmed."
+  },
+  "loop": {
+    "entry": "about 0.55 s: pale flame blob at 0.15 s, plain disc with spikes at 0.3 s, teeth band at 0.42 s, full read at 0.55 s",
+    "cycle": "continuous body; no visible pulse",
+    "exit": "about 0.5 s to lose the body (teeth band first, plain disc last at 0.4 s), stray specks and swoosh arcs until about 0.75 s"
+  },
+  "unresolved": [
+    "Travel along the part's X axis was not filmed (trail attachments lie on X)",
+    "Why the teeth band appears after and disappears before the pale disc (flipbook frame content of 14635196973 not inspected)",
+    "Whether the r12 duplicate stood at the authored position (11.4 studs up): the floor cut suggests so, not confirmed",
+    "The purpose of the second take r12x is not documented; it matches r12"
+  ],
+  "particle_budget": {"layers": 10, "burst_particles": 0, "steady_particles_estimate": 89},
+  "top_textures": [
+    "14635196973: zig-zag flame-teeth band flipbook",
+    "16860219678: toon flame blob flipbook",
+    "16860307403: toon fire burst ring flipbook",
+    "16879789169: soft round glow dot",
+    "12105193694: rainbow chromatic ring",
+    "12823611043: wispy smoke strands"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; added r12/r12x (steady, startup, shutdown) with timings, so entry and exit are now observed. Corrected: tail lengths per speed were overstated by about half to one ball width (now 40: ~0-0.5, 60: ~0.5, 100: ~1-1.5, 160: ~1.5-2 ball widths of visible tail), the tail dies within about 0.15-0.2 s of the stop (not 0.5 s), and the earlier inference 'tail = speed x 0.5-1 s' was replaced by the measured speed x 0.15-0.5 s. New: floor clipping also when standing still at the authored height, and +Y starts below the floor. The two changed s11 sheets (-Z, +Y) did not change any claim."
+}

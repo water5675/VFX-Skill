@@ -1,0 +1,38 @@
+{
+  "key": "CHARA-RIG",
+  "display_name": "Chara rig, sword and saved slash animation",
+  "category": "container",
+  "kind": "data container",
+  "instance_path": "Workspace/ModelChara/Rig",
+  "counts": {"emitters": 0, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "R6 rig (Humanoid RigType R6, HipHeight 0, all parts unanchored), HumanoidRootPart at identity rotation",
+    "carriers": "",
+    "scripts": "none (no Animator, no Script/LocalScript in ModelChara)",
+    "animation": "AnimSaves/Chara Slashes: KeyframeSequence, 80 keyframes 0..1.35 s (60 fps spacing), Loop true, Priority Action, AuthoredHipHeight 2, every pose EasingStyle Linear, no KeyframeMarkers, no events",
+    "other": "Sword: SwordHandleChara/default MeshPart 2.934 x 0.639 x 0.101 studs (mesh 12967848800, texture 12967848769, rendered red in the sheets), welded by Motor6D 'default' from Right Arm; Head SpecialMesh"
+  },
+  "entry_point": "none in place: nothing loads or plays the KeyframeSequence",
+  "preview_setup": "Not filmed as its own key. In the CHARA-COMBO study the harness converted the KeyframeSequence to Motor6D transforms on an anchored-root duplicate and played it (s06 body-only side/top 0.25x and 11 frozen top poses). Sword tip path computed by forward kinematics (lab:tools/chara_anim.py -> lab:analysis/chara_sword_path.json).",
+  "captures": [
+    "evidence/ref/CHARA-COMBO/s06_body_only_side_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s06_body_only_top_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s06_pose_t_0_467_top.jpg"
+  ],
+  "coverage": "Structure inspected",
+  "test_result": "Data container. The saved animation plays through the harness in the CHARA-COMBO sheets: two wide horizontal sword swings with a long wind-up and a held end pose; no breakage seen. In Play mode the original rig would fall (unanchored parts).",
+  "timing": {
+    "authored": "Swing 1: lift 0.083-0.15 s, slow carry to 0.383, drop 0.40-0.45, contact 0.45-0.483 (tip 178-219 studs/s), brake 0.483-0.533, hold 0.533-0.70 (dead stop 0.65-0.683). Swing 2: lift 0.70-0.85, wind 0.90-1.017, contact 1.017-1.067 (151-201 studs/s), brake to 5 studs/s by 1.10, hold 1.10-1.35.",
+    "observed": "s06_body_only_side: the arm is cocked over the shoulder at +0.096..+0.288 s, crosses the front between +0.380 and +0.561, raised over the right shoulder +0.755..+0.846, crosses again +0.936..+1.028, held from +1.122.",
+    "inferred": "Cue points at the first frame of peak tip speed: 0.467 s and 1.033 s (no markers exist)."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "Loop=true on a combo clip that ends in a held pose: whether the game loops it is not known",
+    "AuthoredHipHeight 2 vs Humanoid HipHeight 0: recorded, effect on placement not checked"
+  ],
+  "particle_budget": {"layers": 0, "burst_particles": 0, "steady_particles_estimate": 0},
+  "top_textures": [
+    "12967848769: sword texture, not on the wall (rendered red on the blade in s06)"
+  ]
+}

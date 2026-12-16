@@ -1,0 +1,46 @@
+{
+  "key": "LQ-SNOWFLAKES",
+  "display_name": "Aura_SnowFlakes",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_SnowFlakes",
+  "counts": {"emitters": 11, "beams": 5, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts); in the sheets the rig reads as a low grey block next to the effect, not as a standing figure",
+    "carriers": "HumanoidRootPart/Attachment1 (4 emitters + PointLight), Attachment2 (2 Sparks1 emitters, 3.2 studs below the root), UpperTorso (4 emitters), UpperTorso/Attachment0 (1), HumanoidRootPart/Attachment3 (2 beams), UpperTorso/cape (3 beams)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "none"
+  },
+  "entry_point": "none needed: all 11 emitters and 5 beams are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 17 studs, close camera 7 studs; 2.2 s real time per steady sheet, no slow motion. The shutdown sheet (1.5 s) is harness-driven (emitters and beams switched off). Other auras of the same folder (a large purple one on the left, fire and others behind) share the frame and are not part of this effect.",
+  "captures": [
+    "evidence/ref/LQ-SNOWFLAKES/b25_wide_steady.jpg",
+    "evidence/ref/LQ-SNOWFLAKES/b25_close_steady.jpg",
+    "evidence/ref/LQ-SNOWFLAKES/b25_wide_shutdown.jpg",
+    "evidence/ref/LQ-SNOWFLAKES/b25_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: a white-blue glow ball, pale blue wisps and drifting snowflakes. The framing is poor, so the effect is small and low in the frame next to neighbouring auras; the close sheet shows it at the lower edge. The cape and arm beams cannot be told apart in the sheets.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration in use; lifetimes 0.2-1.3 s. Several layers carry EmitCount attributes (Sparks1 25 x2, AZFI20 30, Specs23 6, FLAME SHARDS 22 1) which were not fired in native playback.",
+    "observed": "Constant over the 2.2 s steady sheets; shutdown: glow ball and wisps visible to about +0.3 s, gone by about +0.5 s (b batch, approximate).",
+    "inferred": "Fade matches particle lifetimes of 0.5-1 s; beams stop at once."
+  },
+  "loop": {
+    "entry": "Startup sheet (b25_wide_startup, harness): nothing at the effect block at +0.005-0.14 s, first blue wisps at about +0.27-0.4 s, glow ball from about +0.5 s, full cloud with flakes by about +0.7-0.8 s.",
+    "cycle": "Continuous with short lifetimes (0.2-1.3 s); no visible beat in 2.2 s.",
+    "exit": "Harness-driven: everything gone in about 0.5 s."
+  },
+  "unresolved": ["EmitCount attributes on burst-style layers (not fired natively)", "Texture 5830549480 (both Attachment3 beams) renders blank on the wall page; what it shows on screen is not known", "Textures 17226850679 etc. shown only at wall size"],
+  "particle_budget": {"layers": 11, "burst_particles": 0, "steady_particles_estimate": 91},
+  "top_textures": [
+    "17226850679: snowflake flipbook 4x4 (Specs23)",
+    "13413826512: streak sparks flipbook 8x8 (AZFI20)",
+    "8114157061: thin vertical spark streak (2 emitters)",
+    "16879789169: small soft round glow (FLAME SHARDS 22)",
+    "12110213243: pale blue puff flipbook 4x4",
+    "14919880888: dim soft smoke puffs 4x4"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets (wide/close steady, wide startup); no existing claim changed (shutdown glow to ~0.3 s, gone ~0.5 s; close sheet shows the effect at the lower edge); startup sheet read (wisps ~0.3-0.4 s, glow ~0.5 s, full ~0.7-0.8 s) and added to captures."
+}

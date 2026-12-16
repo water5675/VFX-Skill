@@ -1,0 +1,17 @@
+{
+  "key": "LQ-WHITEWINGS", "display_name": "Aura White Wings (angel wings with hearts and feathers)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_WhiteWings",
+  "counts": {"emitters": 5, "beams": 0, "trails": 0, "lights": 2, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy with 15 MeshParts; the feathered wings are rig meshes, not particles", "carriers": "HumanoidRootPart (3 emitters), UpperTorso/Wing Left and Wing right attachments (1 emitter + 1 PointLight each)", "scripts": "none", "animation": "none", "other": "wing emitter texture 93868004453342 is blank on the wall page"},
+  "entry_point": "none needed: all 5 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off (wing meshes stay)",
+  "captures": ["evidence/ref/LQ-WHITEWINGS/b30_wide_steady.jpg", "evidence/ref/LQ-WHITEWINGS/b30_close_steady.jpg", "evidence/ref/LQ-WHITEWINGS/b30_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played continuously, no breakage. The wide frame includes neighbouring auras; the wings are small in it. In the shutdown sheet one frame (about +0.88 s) shows the wings flashing black, possibly an artefact of the harness.",
+  "timing": {"authored": "No EmitDelay or EmitDuration; lifetimes 1.75 s (feather) and 2 s (hearts, wing glow)", "observed": "Hearts and white puffs rise from the torso continuously; the density builds over the first ~1.5 s of the sheet, which is the particle field filling to equilibrium after the sheet starts", "inferred": "Steady state is reached about 2 s after the emitters start (lifetime 2 s)"},
+  "loop": {"entry": "startup sheet not opened; emitters fill in over about 2 s (lifetime)", "cycle": "no authored cycle; continuous rising hearts and feathers", "exit": "Harness-driven: shutdown sheet shows hearts thinning out and gone by about +1.2 to 1.8 s, matching the 2 s lifetime; wing meshes remain"},
+  "unresolved": ["Texture 93868004453342 renders blank on the wall (not viewed)", "Black wing frame at about +0.88 s in the shutdown sheet"],
+  "particle_budget": {"layers": 5, "burst_particles": 0, "steady_particles_estimate": 56},
+  "top_textures": ["12758468376 4x4 heart flipbook solid to outline", "115361100558524 single white feather", "93868004453342 blank on wall (not viewed)"]
+}

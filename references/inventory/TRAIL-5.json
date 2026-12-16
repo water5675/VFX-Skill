@@ -1,0 +1,44 @@
+{
+  "key": "TRAIL-5",
+  "display_name": "Trail Pack / Part[4] (black-and-white ink ribbon with smoke)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[4]",
+  "counts": {"emitters": 1, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[4] (9 x 1 x 2, Transparency 1, Anchored, upright) holds both Trails; Attachment[3] (centre) holds the smoke emitter. Attachments on the part's X axis at +4, -4, 0: the only non-centre pair is +-4, so the ribbon is most likely 8 studs wide (names are duplicated, so not certain).",
+    "scripts": "Trail Pack/Part[4]/Script (lab:dumps/scripts/Trail_Pack/84_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Trail textures 18734793824 and 18734775448 are blank on wall page 14"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-5/b22_wide_steady.jpg",
+    "evidence/ref/TRAIL-5/b22_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a glossy black-and-white blade ribbon that starts from a point at the head, with grey-black smoke puffs rolling off it. Reads like an ink brush stroke; highest value contrast in the pack.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s, WidthScale starts at 0 (0:0 0.101/0.153:1 0.792:0.562 1:0); smoke rate 35, life 0.8 s, size 4, colour black -> grey -> white over life; mover 3 rad/s.",
+    "observed": "Recorder clock. Continuous; the big white arc in front of the close camera recurs at about 1.92 s and 4.15 s, and the smoke trail at 1.62 s and 3.85 s (period about 2.2 s).",
+    "inferred": "The width ramp from 0 gives a pointed head; the smoke lives 0.8 s so it covers the first 80% of the ribbon only."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pair not certain (probably +-4)",
+    "EmitCount 10 / EmitDelay 0.1 attributes unused (emitter Enabled)",
+    "Trail textures 18734793824 and 18734775448 not viewed (blank on wall page 14)"
+  ],
+  "particle_budget": {"layers": 3, "burst_particles": 0, "steady_particles_estimate": 28},
+  "top_textures": [
+    "16669188960: 4x4 puffy cloud fading",
+    "18734793824: not viewed (blank on wall page 14)",
+    "18734775448: not viewed (blank on wall page 14)"
+  ]
+}

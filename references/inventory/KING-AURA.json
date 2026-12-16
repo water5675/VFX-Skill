@@ -1,0 +1,45 @@
+{
+  "key": "KING-AURA",
+  "display_name": "KING golden spear and wings aura",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/KING",
+  "counts": {"emitters": 56, "beams": 0, "trails": 0, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "R6 rig with wings (SpecialMesh 7236038907) and a spear MeshPart HumanoidRootPart/Chastiefol[2] (1.8 x 0.39 x 12.15 studs, upright)",
+    "carriers": "Head, Torso, Left/Right Arm, Left/Right Leg: 6 identical emitters each (36); Chastiefol[2] (4) + tip attachments Attachment[1] z +3.61 and Attachment[2] z -5.08 (2 each); HumanoidRootPart/Attachment at y -2.7, just above the feet (12, ground)",
+    "scripts": "KING/Animation (lab:dumps/scripts/KING/2_Animation.lua): loops IdleAnim at Idle priority; no emitter control",
+    "animation": "Animation/IdleAnim rbxassetid://133111601641673; KeyframeSequence KingIdle (Loop, Action) stored, not played by the script",
+    "other": "none"
+  },
+  "entry_point": "All 56 emitters authored Enabled=true and run on their own in Play mode; the script only plays the idle.",
+  "preview_setup": "Native loop filmed from the original (b14 steady wide 23 studs / close 10 studs). shutdown/startup sheets are the capture harness switching emitters off and on.",
+  "captures": [
+    "evidence/ref/KING-AURA/b14_wide_steady.jpg",
+    "evidence/ref/KING-AURA/b14_close_steady.jpg",
+    "evidence/ref/KING-AURA/b14_wide_shutdown.jpg",
+    "evidence/ref/KING-AURA/b14_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays as a steady loop. The shutdown sheet (1.4 s) still shows ground ripples and spear smoke at its last cell although the longest lifetime is 1.2 s, so that sheet is offset by recorder-clock lag and does not show a clean exit.",
+  "timing": {
+    "authored": "Persistent; lifetimes 0.1-1.2 s (flashes 0.1, spear-tip glints 0.2, Firm Smoke 0.4-0.7, Cut Smoke and ground rings 1, specs and flame dissolve 0.4-1.2). No cue attributes.",
+    "observed": "Steady: constant flicker of spear-tip star glints and gold smoke; ground ripples expand and fade continuously. Startup (approximate times): spear-tip glint by about 0.15 s, ground ripples building to about 1.0 s. Shutdown: tip glint gone by about 0.12 s; rest not resolved within the sheet.",
+    "inferred": "Short lifetimes (max 1.2 s) mean entry and exit both complete in about 1.2 s when the emitters switch."
+  },
+  "loop": {
+    "entry": "Harness-driven on: fast (glints 0.2 s, smoke 0.4-1 s), ground ripples last to fill (about 1 s).",
+    "cycle": "No authored period; 1 s expanding ground rings at rate 12 per layer give a steady ripple, 0.1 s flashes at rate 5-15 give sparkle.",
+    "exit": "Harness-driven off: should clear within 1.2 s (longest lifetime); the sheet does not show it cleanly."
+  },
+  "unresolved": ["Shutdown sheet timing (recorder lag)", "Box/Bac emission on the spear MeshPart: exact emitting face not confirmed visually"],
+  "particle_budget": {"layers": 56, "burst_particles": 0, "steady_particles_estimate": 459},
+  "top_textures": [
+    "14727016281: 8x8 faint tiny smoke specks",
+    "11799607237: 8x8 small smoke puff grid",
+    "135579750139927: 4x4 wispy flame dissolve",
+    "73245886600206: four-point star glint",
+    "15394194008: soft off-centre round dot",
+    "16877839414: 4x4 thin ring outlines"
+  ]
+}

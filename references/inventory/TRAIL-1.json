@@ -1,0 +1,44 @@
+{
+  "key": "TRAIL-1",
+  "display_name": "Trail Pack / Right Arm (blue-pink ribbon with cyan-pink puffs)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Right Arm",
+  "counts": {"emitters": 2, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Right Arm Part (4.49 x 1.23 x 1.30, Transparency 1, Anchored, upright; local X is world -Z/+Z) holds both emitters and both Trails. Attachments on the part's X axis at +3.14, -2.93, 0, +0.91, -3.12, -6.00, 0 (plus R6 shoulder/grip attachments). Both Trails reference attachments named only 'Attachment', so the exact pair (and the ribbon width) is not resolvable from the dump.",
+    "scripts": "Trail Pack/Right Arm/Script (lab:dumps/scripts/Trail_Pack/16_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Trail texture 18919601682 is pre-coloured (magenta/cyan/white strip)"
+  },
+  "entry_point": "Script in the part: every Heartbeat angle += 3*dt, Position = start + (cos a, 0, sin a) * 15. Horizontal circle radius 15 studs, 3 rad/s = 45 studs/s, one orbit every 2.09 s. Only Position is set; the part never turns.",
+  "preview_setup": "Native playback: the place's own mover script ran in Play mode; camera fixed on the orbit centre (wide 58 studs, close 27 studs), 5 s steady segments. All nine Trail Pack movers run at once, so neighbouring trails cross every sheet.",
+  "captures": [
+    "evidence/ref/TRAIL-1/b20_wide_steady.jpg",
+    "evidence/ref/TRAIL-1/b20_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a white-core ribbon with pink and cyan edges and a wake of cyan/pink puff particles orbits at floor height. Neighbouring red/pink TRAIL-2 frequently passes in front of the close camera. The first 8 cells (about 0.52-0.79 s) are nearly identical, which looks like a capture stall.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s, MinLength 0.1, TextureMode Stretch, TextureLength 1; emitters Rate 20 each, Lifetime 1 s, Speed 1.3, Drag 2; mover 3 rad/s (period 2.09 s).",
+    "observed": "Recorder clock (approximate). Steady orbit; the same pose recurs about every 2.1-2.2 s (e.g. close cells 0.79 s and 3.03 s). No pulse or flicker beyond the puff flipbook.",
+    "inferred": "Ribbon length = 45 studs/s x 1 s = about 45 studs, about 48% of the 94-stud circumference. Because the part keeps a fixed orientation and the attachments lie on world Z, the flat ribbon should be full width where the part moves along X and collapse to a line where it moves along Z."
+  },
+  "loop": {
+    "entry": "not filmed (no startup sheet); everything is Enabled from Play start",
+    "cycle": "one orbit per 2.09 s authored; observed repeat about 2.1-2.2 s",
+    "exit": "not filmed (no shutdown sheet)"
+  },
+  "unresolved": [
+    "Trail Attachment0/Attachment1 both named 'Attachment': pair and spacing unknown",
+    "EmitCount/EmitDelay attributes (0/0) are present but nothing reads them; emitters are Enabled",
+    "Texture 14050565084 (puff flipbook) is blank on wall page 13"
+  ],
+  "particle_budget": {"layers": 4, "burst_particles": 0, "steady_particles_estimate": 40},
+  "top_textures": [
+    "18919601682: pre-coloured magenta-cyan spiky strip",
+    "14050565084: not viewed (blank on wall page 13)"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b20 wide/close steady sheets; no claim changed (cells 0.53-0.76 are still nearly identical in the rebuilt sheet, so the stall note stands; same pose recurs about every 2.2-2.3 s, consistent within reading error with the authored 2.09 s)."
+}

@@ -1,0 +1,48 @@
+{
+  "key": "MAINEXP",
+  "display_name": "MainExplosion / Slash Explosion",
+  "category": "explosion",
+  "kind": "playable effect",
+  "instance_path": "Workspace/MainExplosion/Slash Explosion",
+  "counts": {"emitters": 20, "beams": 0, "trails": 0, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Slash Explosion part with four attachments at its centre (world Y 15.3, 15 studs above the floor): Flash (4 emitters), Main (9), Smoke (2), Crescents (5). No emitter is Enabled.",
+    "scripts": "MainExplosion/Slash Explosion/Script (lab:dumps/scripts/MainExplosion/27_Script.lua): `while wait(3.3) do` loop that calls v:Emit(v:GetAttribute(\"EmitCount\")) on every descendant ParticleEmitter",
+    "animation": "",
+    "other": "16 textures, 8 flipbook emitters"
+  },
+  "entry_point": "The part's own Script: every 3.3 s (wait() timing) it fires Emit(EmitCount) on all 20 emitters at the same instant. It ignores EmitDelay (0.02 / 0.025 on 7 emitters) and EmitDuration, so all layers start together.",
+  "preview_setup": "Native playback of the place's loop script in Play mode, filmed as 7.5 s steady segments from wide (47 studs), close (22) and side (41) cameras; each segment catches two to three cycles.",
+  "captures": [
+    "evidence/ref/MAINEXP/b03_wide_steady.jpg",
+    "evidence/ref/MAINEXP/b04_close_steady.jpg",
+    "evidence/ref/MAINEXP/b04_side_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays every about 3.3 s: white star flash, orange toon fireball, the fireball hollowing into a ring of flame fragments, then a dark grey smoke ball with grey crescent arcs and orange spark stars that clears in about 1.5-2 s. Close camera (22 studs) is inside the blast and frames it off centre.",
+  "timing": {
+    "authored": "Burst of 134 particles per cycle. Flash layers life 0.1-0.15 s (size 0 -> 15 or 2.5 -> 25); fireball A/B/C life 0.5 s, size 2.5 -> 25, opaque to 55% of life then fades; Flares1 life 0.65-1.3 s; stars 0.6-1.2 s; Specs1 0.9-1.8 s; smoke 1.2-2.4 s, size 3 -> 17; crescents 1-2.2 s, size 3 -> 27-30. Loop wait 3.3 s.",
+    "observed": "Recorder clock (approximate). Wide: white star flash 0.58 s, fireball 0.63-0.79 s, ring of flame fragments with dark centre 0.83 s, smoke with sparks 1.26 s, faint smoke 1.71 s, nearly empty by 2.13 s; second cycle first seen as smoke with sparks at 4.29 s (3.84 s empty); third cycle first seen as ring plus smoke at 7.53 s (7.03 s empty). Cycle about 3.2-3.3 s. Side: flash/fireball core at 1.20 s, smoke ball 1.67-2.10 s, next cycle seen at 4.80 s.",
+    "inferred": "Cycle start (flash) is about 0.05-0.1 s before the first full-fireball frame. Visible life about 1.7-2.0 s, then about 1.3-1.6 s of nothing before the next blast."
+  },
+  "loop": {
+    "entry": "first cycle 3.3 s after the script starts (wait before the first emit)",
+    "cycle": "3.3 s authored; observed about 3.2-3.3 s; each cycle a full one-shot explosion",
+    "exit": "none; runs until the script stops"
+  },
+  "unresolved": [
+    "EmitDelay 0.02 / 0.025 and EmitDuration 0 on Specs1 are authored but the place script ignores them; with the VFX plugin semantics the flare/fireball layers would start 0.02 s later",
+    "Exact cycle phase in the sheets is limited by 0.43 s sampling after the first 0.8 s"
+  ],
+  "particle_budget": {"layers": 20, "burst_particles": 134, "steady_particles_estimate": 0},
+  "top_textures": [
+    "87962185594365: 4x4 white blob breaking into jagged ring",
+    "16860226897: 4x4 puffy blob tearing into fragments",
+    "12795814652: pre-coloured orange star-slash to ring flipbook",
+    "107202748597502: big soft white starburst",
+    "17388445951: thin crescent ring arc",
+    "16503748507: 8x8 grey smoke puff"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; wide times shifted: flash 7.03 s -> 0.58 s (cycle 1), fireball 0.53-0.63 -> 0.63-0.79 s, ring 0.66-0.76 -> 0.83 s, smoke 0.79-1.26 -> 1.26 s; cycle 2 first seen 4.29 s (was fireball 3.84 s, which is empty); cycle 3 first seen 7.53 s. Side sheet claims unchanged (core 1.20 s, smoke 1.67-2.10 s, cycle 2 at 4.80 s)."
+}

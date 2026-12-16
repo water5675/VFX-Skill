@@ -1,0 +1,20 @@
+{
+  "key": "LQ-FIREFIST",
+  "display_name": "Aura Fire Fist",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_FireFist",
+  "counts": {"emitters": 23, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "R15 rig with 15 body MeshParts", "carriers": "LeftHand/Attachment (6 emitters), RightHand/Attachment (6), UpperTorso (5), UpperTorso/Attachment (4), Head (2)", "scripts": "none", "animation": "none", "other": "no light, no beams; Circle emitters carry EmitType=attribute"},
+  "entry_point": "none in place: all 23 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off); its cells are all wide frames (only the last cell of each steady sheet is a different framing).",
+  "captures": ["evidence/ref/LQ-FIREFIST/b37_wide_steady.jpg", "evidence/ref/LQ-FIREFIST/b37_close_steady.jpg", "evidence/ref/LQ-FIREFIST/b37_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays, but the sheets are framed on a neighbouring purple aura and a huge orange effect fills the left of the wide frame; the Fire Fist emitters show only as small orange sparks, red streaks, black smoke and dark specks on the grey block at the bottom of the frame. Little of it is readable.",
+  "timing": {"authored": "Continuous; layer lifetimes 0.1-1 s (hand fire 0.1-0.8 s, flame shards 0.5-1 s, circles 0.5-3 s)", "observed": "Orange sparks and red streaks at the block persist through the 2.2 s steady sheet; shutdown sheet: orange sparks and smoke fade by about 0.67 s (faint trace) and are gone by about 0.9 s", "inferred": "Very short lifetimes (0.1-0.5 s) on the hand fire make it flicker faster than the sheet's 30 fps sampling can show"},
+  "loop": {"entry": "Not filmed for this key (startup sheet not opened)", "cycle": "Flicker only; no slow cycle in the visible parts", "exit": "Shutdown sheet (harness): orange fire gone by about 0.7-0.9 s"},
+  "unresolved": ["Whether the dark specks in the close sheet (+1.5 s to +1.9 s) come from the black Partic88leE3mitter layer (tex 17006081258, empty on the wall)", "tex 117243679200566 and 17006081258 look empty on the wall", "EmitType=attribute on Circle layers"],
+  "particle_budget": {"layers": 23, "burst_particles": 0, "steady_particles_estimate": 98},
+  "top_textures": ["13013256540 - 4x4 soft smoke puffs", "93312079157280 - 4x4 jagged flame-tooth shapes", "16879789169 - soft round glow dot", "12110213243 - 4x4 pale blue splash blobs (tinted orange)", "15333825012 - 4x4 thin wisps", "14687560696 - near-empty 4x4 on the wall"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: sparks/smoke gone by 0.65 s -> faint trace at 0.67 s, gone by ~0.9 s; removed claim that the shutdown first cell is a leftover close frame (it is a wide frame); steady claims unchanged. Startup sheet exists but was not read for this key."
+}

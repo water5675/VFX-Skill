@@ -1,0 +1,44 @@
+{
+  "key": "TRAIL-7",
+  "display_name": "Trail Pack / Part[6] (fire comet: flame cloud over yellow lines)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[6]",
+  "counts": {"emitters": 5, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[6] (7.17 x 1 x 2, Transparency 1, Anchored, upright) holds both Trails; Attachment[4] (local X +0.262) holds all 5 emitters. Attachment layout as Part[2]: +-3.185, 0, +0.262, -3.729, -1.734, 0; trail pair not resolvable by name.",
+    "scripts": "Trail Pack/Part[6]/Script (lab:dumps/scripts/Trail_Pack/112_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Fire1 texture 18923564321 is pre-coloured (orange-red flame bursts)"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-7/b23_wide_steady.jpg",
+    "evidence/ref/TRAIL-7/b23_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a dense cloud of red-orange toon flames trails the head and rises slightly, with two or three thin yellow lines underneath. Reads as a fire comet; the flame cloud dominates the ribbon.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s; Fire1 rate 44, life 1.6 s, size 3, speed 3-8, acceleration (0,15,0), drag 4.5; Smoke x2 rate 20, life 0.8-1.2 s; Specs x2 rate 89, life 0.5-1 s, speed 15-50; mover 3 rad/s.",
+    "observed": "Recorder clock. Continuous; flame cloud largest when the orbit comes toward the camera (close 1.36-1.92 s, 3.59-3.86 s); pose repeats about every 2.2 s.",
+    "inferred": "Fire1 outlives the trail (1.6 s vs 1 s), so the flame cloud is about 70 studs long while the ribbon is about 45: flames extend past the ribbon tail and rise about 15 studs/s^2."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pair not resolvable"
+  ],
+  "particle_budget": {"layers": 7, "burst_particles": 0, "steady_particles_estimate": 244},
+  "top_textures": [
+    "18923564321: pre-coloured orange-red flame bursts 4x4",
+    "18921149454: white wavy flow / lightning pattern",
+    "13712007292: 4x4 curling smoke wisps",
+    "15887200134: 2x2 square pixel sparks"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b23_close_steady; no claim changed (flame cloud largest at close 1.36-1.63 s and 3.59-3.86 s, still large at 1.92 s; pose repeats about every 2.2 s)."
+}

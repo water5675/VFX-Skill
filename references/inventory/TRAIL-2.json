@@ -1,0 +1,48 @@
+{
+  "key": "TRAIL-2",
+  "display_name": "Trail Pack / Part[1] (red flame ribbon with fire ball head)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[1]",
+  "counts": {"emitters": 15, "beams": 0, "trails": 5, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[1] (3.92 x 1.11 x 2.21, Transparency 1, Anchored, upright) holds 5 Trails. Attachment BALL (centre) holds 8 head emitters; Attachment[5] (centre) holds 7 wake emitters. Trail attachments on the part's X axis at -1.744, 0, 0, +1.744 (spacing 1.74 or 3.49 studs); Trails reference 'Attachment' by name only, so the pair is not resolvable.",
+    "scripts": "Trail Pack/Part[1]/Script (lab:dumps/scripts/Trail_Pack/45_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "11 textures, 11 flipbook emitters"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15 around the start position, 3 rad/s = 45 studs/s, period 2.09 s; Position only, the part never turns.",
+  "preview_setup": "Native playback: the place's mover script ran in Play mode; camera fixed on the orbit centre (wide 58, close 27 studs), 5 s steady segments; the other eight trails orbit in the same field.",
+  "captures": [
+    "evidence/ref/TRAIL-2/b20_wide_steady.jpg",
+    "evidence/ref/TRAIL-2/b20_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a pink-white ribbon with a ragged edge, red flame flecks and orbs shed along it, and a red spiked flare at the head. Rainbow TRAIL-3 and green TRAIL-4 overlap it in most cells.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s, MinLength 0.111; all emitters Enabled, Lifetime 1.25 s; head flipbooks rate 100, wake flipbooks rate 10-25, orbs 25.4, stars 10, flare 3; mover 3 rad/s.",
+    "observed": "Recorder clock. Steady; the big red spike flare is visible at the head in some close cells (1.34, 1.61, 3.61 s) and not others, i.e. it flickers in and out at rate 3. Pose repeats about every 2.2 s.",
+    "inferred": "Ribbon about 45 studs; particle wake about 56 studs (1.25 s x 45 studs/s), slightly longer than the ribbon."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pair not resolvable (names duplicated)",
+    "hakiColor=1 on the two Orbs emitters; EmitCount/EmitDelay/EmitDuration attributes present but unused (emitters Enabled)",
+    "Trail textures 18227878318 and 18227822694 are blank on wall page 14"
+  ],
+  "particle_budget": {"layers": 20, "burst_particles": 0, "steady_particles_estimate": 767},
+  "top_textures": [
+    "18568378162: white jagged flame cut-out shape",
+    "118323587821210: 8x8 small fire flicks",
+    "16511071584: not viewed (blank on wall page 14)",
+    "16843373901: 4x4 flame-smoke puffs",
+    "13189667061: not viewed",
+    "18227878318: not viewed (blank on wall page 14)"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b20 wide/close steady sheets; no claim changed (red spike flare still visible at close cells 1.34, 1.61 and 3.61 s; pose repeats about every 2.1-2.2 s, e.g. 0.51 s and 4.74 s)."
+}

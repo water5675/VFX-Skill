@@ -1,0 +1,44 @@
+{
+  "key": "AQUA-AURA",
+  "display_name": "Aquatic water-skin aura (rig)",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/AquaticOpenSource/Rig",
+  "counts": {"emitters": 9, "beams": 80, "trails": 0, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "R6 rig; Torso and four limbs carry emitters and beam attachments; Head carries nothing",
+    "carriers": "Torso, Left/Right Arm, Left/Right Leg (1 emitter each, plasma water); HumanoidRootPart/Attachment at y -3 = floor (2) and its child Attachment 0.4 above floor (2); Torso/Attachment and <limb>/Attachment children: corner attachments (+-0.48, +-0.975, +-0.48) and face-centre attachments (rotated) that hold 80 beams",
+    "scripts": "AquaticOpenSource/Rig/Script (lab:dumps/scripts/AquaticOpenSource/16_Script.lua): loops animation 108796301130009 at speed 0.9 with a no-gap restart; no emitter or beam control",
+    "animation": "rbxassetid://108796301130009 (Script/Animation); AnimSaves/AquaticIdle KeyframeSequence stored",
+    "other": "HumanoidRootPart/Sound 71911088386355 looped (not assessed); the sibling AquaticOpenSource/Part (AQUA-PART) sits on the same spot and was in every sheet"
+  },
+  "entry_point": "All 9 emitters and 80 beams authored Enabled=true; run on their own in Play mode.",
+  "preview_setup": "Native loop filmed from the original together with AQUA-PART (same position). b14 steady wide 16 studs / close 7 studs; shutdown/startup = harness switching this root's emitters and beams off and on while AQUA-PART kept running.",
+  "captures": [
+    "evidence/ref/AQUA-AURA/b14_wide_steady.jpg",
+    "evidence/ref/AQUA-AURA/b14_close_steady.jpg",
+    "evidence/ref/AQUA-AURA/b14_wide_shutdown.jpg",
+    "evidence/ref/AQUA-AURA/b14_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays cleanly. Sheets always include AQUA-PART's bubbles and specs, so loose sparkle in them is not from this root. An 'Aquatic' text label above the head is scene content, not an emitter.",
+  "timing": {
+    "authored": "Persistent; lifetimes 1-2 s; beams static (texture scroll 0.5-1).",
+    "observed": "Steady: water skin flows up the body continuously; floor pool ripples outward. Shutdown (approximate): the beam skin is gone in the first cell (about 0 s) while the floor water thins over about 2 s. Startup: skin is back in the first cell; floor pool and body plasma build over about 1 s.",
+    "inferred": "Beams switch instantly, particles ramp: the skin is the on/off read, the particles are the soft tail."
+  },
+  "loop": {
+    "entry": "Harness-driven on: beam skin instant, plasma and floor fill in about 1 s.",
+    "cycle": "No period; continuous upward scroll of beam textures plus 2 s plasma particles at rate 40 per part.",
+    "exit": "Harness-driven off: beam skin vanishes instantly; floor ripples fade over about 2 s."
+  },
+  "unresolved": ["Beam end attachments (A1) are not listed in the table; face-crossing geometry inferred from attachment positions"],
+  "particle_budget": {"layers": 9, "burst_particles": 0, "steady_particles_estimate": 580},
+  "top_textures": [
+    "110491563550813: 8x8 swirling plasma blobs",
+    "1246346065: bright flowing vertical water strands",
+    "18824145778: vertical water caustic strip",
+    "16892512753: soft vertical white bar",
+    "16866021362: 8x8 faint ripple rings"
+  ]
+}

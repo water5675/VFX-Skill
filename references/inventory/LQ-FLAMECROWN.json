@@ -1,0 +1,19 @@
+{
+  "key": "LQ-FLAMECROWN",
+  "display_name": "Aura Flame Crown",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_FlameCrown",
+  "counts": {"emitters": 18, "beams": 14, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "R15-style rig, 15 body MeshParts (only HumanoidRootPart is used as a carrier)", "carriers": "HumanoidRootPart/Attachment9 (y +6.44), 10 (+8.41), 11 (-2.7 at feet), 12 (+6.44); HumanoidRootPart holds all 14 beams on Attachments 1-8, 14, 15", "scripts": "none", "animation": "none", "other": "PointLight on Attachment12, brightness 1, range 8, blue (0.31, 0.53, 1)"},
+  "entry_point": "none in place: all 18 emitters and 14 beams are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off); the last cell of the shutdown sheet shows the startup beginning.",
+  "captures": ["evidence/ref/LQ-FLAMECROWN/b36_wide_steady.jpg", "evidence/ref/LQ-FLAMECROWN/b36_close_steady.jpg", "evidence/ref/LQ-FLAMECROWN/b36_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays. Reads as nested orange flame arcs standing in a line plus a swept ribbon; the rig is not visible, and a purple smoke aura from a neighbour overlaps the top in every sheet.",
+  "timing": {"authored": "Continuous; ring layers 3 per second with lifetime 1 s; soft dot flash layers lifetime 0.2-0.4 s at rate 5 with EmitCount 1", "observed": "Arcs and ribbon stay visible and steady for 2.2 s; in the shutdown sheet arcs shrink from about 0.3 s and are gone by about 0.9 s, ribbons by about 1.0 s", "inferred": "Beams 13/14 (width 12, Brightness 20) scroll at speed 3 and -3 in opposite directions, so the motion runs continuously"},
+  "loop": {"entry": "Last cell of the shutdown sheet (harness) shows flame streaks reappearing at about 2.2 s; startup sheet not opened", "cycle": "No visible cycle in the steady sheet beyond the beam texture scroll", "exit": "Shutdown sheet (harness): rings thin out between about 0.3 and 0.9 s; ribbons stay slightly longer"},
+  "unresolved": ["Beam textures 137185023437881 and 125283151882051 are not on the wall", "Attachment orientation: rings read as standing arcs in the sheets although VelocityPerpendicular emitters usually lie flat"],
+  "particle_budget": {"layers": 18, "burst_particles": 0, "steady_particles_estimate": 52},
+  "top_textures": ["16877946118 - thin clean glowing ring", "16860377662 - 8x8 swirling ring frames", "12159555294 - soft round glow dot", "14833562946 - 4x4 broken ring ripples", "71046177668087 - ornate rune ring with scrolls", "133073163609304 - scattered curved shards on a ring"]
+}

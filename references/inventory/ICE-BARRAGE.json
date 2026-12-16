@@ -1,0 +1,50 @@
+{
+  "key": "ICE-BARRAGE",
+  "display_name": "Ice barrage (all six ice shots of Workspace/Model as placed)",
+  "category": "projectile",
+  "kind": "composite preview",
+  "instance_path": "Workspace/Model",
+  "counts": {"emitters": 384, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Six shot groups, each a 7 x 7 x 36.45 part '.' plus muzzle Attachment (world z -362) plus one unanchored impact part with /1 and /Smoke attachments. Muzzles sit on a rough hexagon around (-19.5, -2.2) in the X/Y plane, neighbours 19.4-21.7 studs apart; all six fire along +z in parallel.",
+    "scripts": "none in place",
+    "animation": "",
+    "other": "ICESHOT-1 = Model/ShotEf (delay 0), ICESHOT-2 = ShotEf1 (0.3/0.32), ICESHOT-3 = ShotEf2 (0.6/0.62), ICESHOT-4 = ShotEf3 (1.2/1.22), ICESHOT-5 = ShotEf4 (1.6/1.62), ICESHOT-6 = ShotEf5 (1.8/1.82)"
+  },
+  "entry_point": "none in place: the six Sigil emitters are authored Enabled and glow on their own; all burst layers need a driver to fire them at their EmitDelay",
+  "preview_setup": "anchored duplicate of the whole Workspace/Model cloned on the client; capture harness fired every EmitCount at its EmitDelay (plugin semantics); the six Enabled Sigils ran natively. r08 wide (115 studs), side and front (98) on the sky; r15 wide (115) and close (77) on a dark backdrop; b08 filmed from the originals while the impact parts were falling.",
+  "captures": [
+    "evidence/ref/ICE-BARRAGE/r08_wide.jpg",
+    "evidence/ref/ICE-BARRAGE/r08_wide_peak.jpg",
+    "evidence/ref/ICE-BARRAGE/r08_side.jpg",
+    "evidence/ref/ICE-BARRAGE/r08_front.jpg",
+    "evidence/ref/ICE-BARRAGE/r15_wide_bg_dark.jpg",
+    "evidence/ref/ICE-BARRAGE/r15_close_bg_dark.jpg",
+    "evidence/ref/ICE-BARRAGE/r15_close_bg_dark_peak.jpg",
+    "evidence/ref/ICE-BARRAGE/b08_side.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "All six shots fire in order and each shows muzzle flash, stream and impact orb; residue is gone by about 3.4 s and the six sigils keep glowing. The sigils of the duplicate fade in over about 0.8 s at the start because they begin emitting at clone time (preview artefact). In b08 the impacts drift down (falling originals).",
+  "timing": {
+    "authored": "Shot cues at 0, 0.3, 0.6, 1.2, 1.6, 1.8 s for part and muzzle layers; impact layers 0.02 s later for shots 2-6 (shot 1 has 0 on both). Last cue 1.82 s plus longest life 3.35 s = 5.17 s, the sheet length.",
+    "observed": "Screen clock, r08 front: flashes or orbs at 0.029, 0.326, 0.826, 1.256, 1.693 s and shot 6 residue at 2.123 s (sampling is about 0.43 s after 0.4 s, so the 0.6 s and 1.8 s starts fall between samples); r15 close: two impact elements visible together at 1.639 s (shot 4 residue and shot 5 flash); only sigils from about 3.4 s.",
+    "inferred": "The rhythm is three quick shots (0.3 s apart) on the upper row, a 0.6 s pause, then three on the lower row (0.4 s and 0.2 s apart), ending on the closest pair."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "No driver exists in the place; the order and spacing come only from EmitDelay attributes",
+    "All unresolved attributes of ICESHOT-1 apply x6 (TimeScale_*, Size_Curve, Transparency_Curve, Size_End, SMOOTHSEQUENCE_Size, EmitType, Amount, BaseEmitCount, BaseRate)",
+    "Floor height relative to the lower row (y -11 to -17) is not confirmed from the sheets",
+    "Whether the Sigils' own EmitCount 3 is ever fired by a driver is not confirmed"
+  ],
+  "particle_budget": {"layers": 384, "burst_particles": 3408, "steady_particles_estimate": 121},
+  "top_textures": [
+    "17334135713: tiny off-centre soft dot",
+    "17323225068: 4x4 spiky frost ring burst",
+    "75751709312199: blue rune magic circle",
+    "127136593142768: jagged radial white starburst",
+    "10198439352: 4x4 spiky star bursts",
+    "138231890129613: 4x4 white puff clouds"
+  ]
+}

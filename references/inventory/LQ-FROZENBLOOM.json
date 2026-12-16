@@ -1,0 +1,20 @@
+{
+  "key": "LQ-FROZENBLOOM",
+  "display_name": "Aura Frozen Bloom",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_FrozenBloom",
+  "counts": {"emitters": 7, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "R15-style rig, 15 body MeshParts", "carriers": "UpperTorso (4 emitters), HumanoidRootPart/Attachment3 at feet (3 emitters)", "scripts": "none", "animation": "none", "other": "none"},
+  "entry_point": "none in place: all 7 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown/startup sheets are harness-driven (emitters switched off, then on).",
+  "captures": ["evidence/ref/LQ-FROZENBLOOM/b35_wide_steady.jpg", "evidence/ref/LQ-FROZENBLOOM/b35_close_steady.jpg", "evidence/ref/LQ-FROZENBLOOM/b35_wide_shutdown.jpg", "evidence/ref/LQ-FROZENBLOOM/b35_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays. The visible result is a pale blue ground ripple swirl plus small ice sparkles and flower bits. Pink effects of neighbouring auras share the frame, so the torso-level layers are hard to isolate.",
+  "timing": {"authored": "Continuous; lifetimes 0.5-2.4 s; no EmitDuration", "observed": "Ground swirl pulses through the 2.2 s steady sheet: bright rings at about 0.6 s and 1.2 s, thin at about 1.1 s; shutdown sheet: swirl fades by about 1.0 s and sparkles are gone by about 1.3 s", "inferred": "The ripple pulse follows the 30 fps flipbook cycle of the water wave layer plus the 8x8 ring layers"},
+  "loop": {"entry": "Startup sheet (b35_wide_startup, harness): empty until about +0.4 s, first cyan sparkles and a small swirl at about +0.5 s, swirl full by about +1.0 s", "cycle": "Ground ripple rebuilds roughly every 0.7 s in the steady sheet (bright about 0.5-0.6, 1.2-1.5 and 1.96 s, thin about 0.8-1.1 s)", "exit": "Shutdown sheet (harness): swirl gone by about 1.0 s, sparkles by about 1.3 s"},
+  "unresolved": ["Rate 3 on a OneShot flipbook (rate vs flipbook cycle)", "texture 16879659749 and 18671876469 look empty on the wall"],
+  "particle_budget": {"layers": 7, "burst_particles": 0, "steady_particles_estimate": 78},
+  "top_textures": ["76951334461630 - 8x8 thin ring frames, faint", "13992197350 - 4x4 fragmented ring splash", "14919880888 - 4x4 soft smoke puffs", "12872162107 - four-point soft star", "16879659749 - near-empty on wall, not identified", "18671876469 - near-empty on wall, not identified"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; ripple rebuild period 0.6 -> about 0.7 s (close sheet peaks ~0.55/1.3/2.0 s); shutdown swirl gone ~1.0 s and bright 0.6/1.2 s rings kept; startup sheet read (first cyan ~0.5 s, swirl full ~1.0 s) and added to captures; exact end of shutdown sparkles (1.3 s) could not be confirmed (tiny)."
+}

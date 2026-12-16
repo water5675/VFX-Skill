@@ -1,0 +1,46 @@
+{
+  "key": "LQ-SUSANOOARMS",
+  "display_name": "Aura_SusanooArms",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_SusanooArms",
+  "counts": {"emitters": 28, "beams": 10, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts, HumanoidRootPart transparency 1); 19 of the 28 emitters sit on individual limb parts, so the aura follows the pose",
+    "carriers": "HumanoidRootPart (Fire, 10 Beams, PointLight); Head (2); one Firebody emitter on each of 14 limb/torso parts; Attachment2, Attachment6, Attachment28 (Fire); Attachment[2] (6 burst-style layers); LeftLowerArm/RightLowerArm (blue wisp)",
+    "scripts": "none",
+    "animation": "none (no animation instances in the place)",
+    "other": "Beams link 20 helper attachments, which are not in the carrier list of the layer table"
+  },
+  "entry_point": "none needed: all 28 emitters, 10 beams and the light are authored Enabled and run on their own in Play mode",
+  "preview_setup": "Native loop on the original rig, anchored, filmed in Play mode from 17 studs (wide) and 7 studs (close); 2.2 s real time per sheet, no slow motion. Shutdown / startup sheets are harness-driven (the harness turned the emitters and beams off, then on again). Neighbouring auras of the same folder are visible on the right side of the wide sheets and are not part of this effect.",
+  "captures": [
+    "evidence/ref/LQ-SUSANOOARMS/b25_wide_steady.jpg",
+    "evidence/ref/LQ-SUSANOOARMS/b25_close_steady.jpg",
+    "evidence/ref/LQ-SUSANOOARMS/b25_wide_shutdown.jpg",
+    "evidence/ref/LQ-SUSANOOARMS/b25_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own. Pink crescent arm shapes and black smoke render as expected; the sheets are b-batch, so times are approximate. The sheets are only 2.2 s long, so the loop period cannot be read from them.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration in use on any layer; all emitters Enabled, lifetimes 0.4-2 s (longest: 2 s on the Attachment2 layer 14947864431 and the 8x8 shockwave 0.6 s). Beams have no animation.",
+    "observed": "Steady for the whole 2.2 s window with no visible beat; the shutdown sheet shows the pink body glow gone by about +0.57 s and the dark smoke by about +1 s (approximate, b batch); leftover dots from neighbouring auras remain.",
+    "inferred": "Particle lifetimes (0.4-2 s) explain the 0.5-1 s fade after shutdown; beams are cut at once because they have no particles."
+  },
+  "loop": {
+    "entry": "Startup is harness-driven: the pink crescents (beams) are already present in the first cell of the startup sheet (+0.004 s; the last cell of the shutdown sheet at about +2.2 s also shows them returning); black smoke starts at about +0.27 s and the particle layers (smoke, lightning, glow) fill in by about +0.5 s.",
+    "cycle": "Continuous: Firebody and Fire smoke cycle every 0.4-1.35 s, the 0.6 s shockwave rings repeat on a 3 to 20 per second rate. No visible loop seam in the 2.2 s window.",
+    "exit": "Harness-driven: beams drop immediately, glow and rings clear in about 0.5 s, black smoke in about 1 s."
+  },
+  "unresolved": ["_vfxEditorScale not present on this unit; WorldCFrame attributes on Attachment6/Attachment28 (not interpreted)", "EmitType=attribute on none of this unit's layers", "Texture 14687560696 and 13916934000 read almost empty on the wall page, so what they add on screen is not known"],
+  "particle_budget": {"layers": 28, "burst_particles": 0, "steady_particles_estimate": 297},
+  "top_textures": [
+    "11534281007: dark smoke commas flipbook 4x4 (19 emitters)",
+    "5319761683: mirrored mottled smoke streak (all 10 beams)",
+    "13686383219: orange flame blobs flipbook 4x4 (shown dark blue by colour)",
+    "12385813444: spiky star burst",
+    "9232398267: thin lightning squiggles flipbook 4x4",
+    "8663278927: soft round glow"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b25_wide_startup; startup claim refined: crescents are already in the first cell (+0.004 s), smoke from ~0.27 s, layers full by ~0.5 s (was only qualitative); startup sheet added to captures; shutdown claims (not in changed list) left as they were."
+}

@@ -1,0 +1,46 @@
+{
+  "key": "LQ-TIMEKILLINGA",
+  "display_name": "Aura_TimeKillingA",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_TimeKillingA",
+  "counts": {"emitters": 24, "beams": 2, "trails": 0, "lights": 3, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts); the layers sit on three rotated attachments, not on limbs",
+    "carriers": "HumanoidRootPart/Attachment2, Attachment4, Attachment5 (8 emitters and one PointLight each; rotated attachments placed at (1.4, 4.4, 2.5), (-1.8, 1.1, 1.6) and (3.2, 0, 0.6) from the root, with size scaled per attachment); HumanoidRootPart holds 2 Beams",
+    "scripts": "none",
+    "animation": "none",
+    "other": "the Circle layers carry an EmitType=attribute marker; the 3 lights are PointLights, brightness 5, range 5, #ff6b26"
+  },
+  "entry_point": "none needed: all 24 emitters and both beams are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 24 studs, close camera 11 studs; 2.2 s real time per steady sheet; shutdown sheet 3.2 s is harness-driven. Other auras (fire, red wings, purple, a warning triangle with white glow) share the frame.",
+  "captures": [
+    "evidence/ref/LQ-TIMEKILLINGA/b27_wide_steady.jpg",
+    "evidence/ref/LQ-TIMEKILLINGA/b27_close_steady.jpg",
+    "evidence/ref/LQ-TIMEKILLINGA/b27_wide_shutdown.jpg",
+    "evidence/ref/LQ-TIMEKILLINGA/b27_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: three tilted, glowing clock faces with turning black hands, a pink-orange light pool on the floor, orange flame glow. It is the most striking of this group, but the clocks overlap and the rig is not readable in the frame.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; Circle layers 1-4 s, FLAME SHARDS 0.5-1 s, clock faces and hands 1 s (hand layers also 3 s at 0.34 per s); hand rotation speeds -360 and -600 deg/s. EmitCount attributes (5, 1, 1) were not fired natively.",
+    "observed": "Clock faces are seen continuously with the hands turning; no beat over 2.2 s. On shutdown the clocks start breaking up at about +0.45 s and are gone by about +1.1 s; a faint pink floor glow lingers a little longer (b batch, approximate).",
+    "inferred": "The exit speed matches the 1 s lifetimes of the clock layers; the floor glow comes from the three PointLights and the 1-4 s Circle layers."
+  },
+  "loop": {
+    "entry": "Startup sheet (b27_wide_startup, harness): first cells (+0.007 and +0.141 s) show only the pale vertical beam streaks and the pink floor glow, the first clock faces appear at about +0.27 s and the three-clock cluster is full by about +0.55 s.",
+    "cycle": "Continuous: about five overlapping clock faces per attachment (5 per s, 1 s), black hands turning at -360 and -600 deg/s, red and orange circles every 0.1-0.2 s; no visible loop seam.",
+    "exit": "Harness-driven: clocks vanish within about 1 s; lights are not particles, so whether they switch off with the emitters was not read."
+  },
+  "unresolved": ["EmitType=attribute on the Circle layers (not interpreted)", "Circle texture 14687560696 reads almost empty on the wall page; its on-screen contribution is not known", "Which layer draws the pale floor band to the right of the clocks (the 2 Beams or the lights) is not certain", "EmitCount attributes (5, 1, 1)"],
+  "particle_budget": {"layers": 24, "burst_particles": 0, "steady_particles_estimate": 197},
+  "top_textures": [
+    "137684712495086: Roman-numeral clock face ring",
+    "101423825010627: tick-mark ring (clock edge)",
+    "139155895206805: thin curved flame tongue (used as hand, black)",
+    "16879789169: small soft round glow (FLAME SHARDS 22)",
+    "125449362531870: vertical white flame streaks (the 2 beams)",
+    "14687560696: flipbook that is near-empty on the wall"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b27_wide_startup; no existing claim changed; startup observation added (beam streaks first, clocks from ~0.27 s, full ~0.55 s; neighbouring auras share the frame) and sheet added to captures."
+}

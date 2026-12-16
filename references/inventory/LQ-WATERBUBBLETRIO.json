@@ -1,0 +1,44 @@
+{
+  "key": "LQ-WATERBUBBLETRIO",
+  "display_name": "Aura_WaterBubbleTrio",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_WaterBubbleTrio",
+  "counts": {"emitters": 12, "beams": 1, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts)",
+    "carriers": "HumanoidRootPart/Attachment3 (7 emitters at the feet), UpperTorso (2 emitters), Attachment4, Attachment5 and Attachment6 (one billboard sprite emitter each, about 4 studs apart around the body); Attachment2 (10.8 studs above the root) holds a SpotLight and is the top end of the Beam; HumanoidRootPart holds the Beam",
+    "scripts": "none",
+    "animation": "none",
+    "other": "the Beam runs from Attachment2 down to Attachment1 (a helper attachment not listed in the layer table)"
+  },
+  "entry_point": "none needed: all 12 emitters, the beam and the spot light are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 27 studs, close camera 12 studs; 2.2 s real time per sheet, no slow motion. Shutdown sheet is harness-driven (its last cell is the start of the startup segment). Other auras (gold clock faces, fire, purple, red wings) share the frame and are not part of this effect.",
+  "captures": [
+    "evidence/ref/LQ-WATERBUBBLETRIO/b29_wide_steady.jpg",
+    "evidence/ref/LQ-WATERBUBBLETRIO/b29_close_steady.jpg",
+    "evidence/ref/LQ-WATERBUBBLETRIO/b29_wide_shutdown.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: a blue and white splash at the feet, glassy bubbles flying up and out, and a large warm-cream light pool on the floor from the spot light and beam. Four of the sprite textures read blank on the wall page, so some layers cannot be identified; the three companion sprites could not be picked out in the sheets.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; splash and bubble layers 0.3-1 s, floor puffs 1-2 s, the three sprite emitters 1-2 s at 5 per s; EmitCount attributes (1, 40, 5, 20, 1, 15) were not fired natively.",
+    "observed": "Constant splash and bubble flow over 2.2 s with no beat; on shutdown the blue splash is gone by about +0.45 s and the bubbles by about +1 s; the cream floor pool is not visible after the first moments and returns in the last (startup) cell (b batch, approximate).",
+    "inferred": "Bubble speed 110-189 with acceleration 200-400 and drag 35 puts them up and out within 0.3-0.6 s; the light pool follows the harness switch with the beam."
+  },
+  "loop": {
+    "entry": "Harness-driven: the last cell of the shutdown sheet shows the splash and the cream pool back at once.",
+    "cycle": "Continuous: bubbles at 25 per s, splash layers at 5 per s, 0.3-2 s lives; no visible beat.",
+    "exit": "Harness-driven: splash clears in about 0.5 s, bubbles in about 1 s, light pool at once."
+  },
+  "unresolved": ["Textures 14261754295, 16865854535, 114462580961057 and 113961543734992 render blank on the wall page; what they add is not known", "The three companion sprites on Attachment4/5/6 are not identifiable in the sheets", "EmitCount attributes (1, 40, 5, 20, 1, 15)"],
+  "particle_budget": {"layers": 12, "burst_particles": 0, "steady_particles_estimate": 83},
+  "top_textures": [
+    "16865817861: round glossy bubbles flipbook 4x4",
+    "15056626828: glossy bubbles flipbook 2x2",
+    "76951334461630: dim round puff flipbook 8x8 (2 emitters)",
+    "13992197350: wispy swirl flipbook 4x4 (water wave, 2 emitters)",
+    "16892366666: vertical light column with stars (the beam)",
+    "91261318287060: small blue cartoon character sprite"
+  ]
+}

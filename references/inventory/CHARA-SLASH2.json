@@ -1,0 +1,61 @@
+{
+  "key": "CHARA-SLASH2",
+  "display_name": "Chara Slash Two (second hit of the two-hit sword combo)",
+  "category": "slash",
+  "kind": "playable effect",
+  "instance_path": "Workspace/ModelChara/SlashTwo",
+  "counts": {"emitters": 48, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "ModelChara/Rig (CHARA-RIG): placed for the second swing",
+    "carriers": "SlashTwo root Part (1 stud, 0.7 studs behind the rig root, rolled about 9.5 deg) with child Attachment at local (-4.39, 0.075, -0.944) = 3.70 studs in front of the HumanoidRootPart, 1.24 right, 0.19 up, normal tilted 2 deg the other way from SlashOne (holds the Slash flipbook); SlashPartThree (6x1x1, Transparency 1, centre 4.76 studs in front, rolled -3.0 deg = rising to the left) with Attachment (23), Attachment2 (11), 2 on the part; SlashPartTwo (1x12x1, the same line turned 90 deg, Top face toward the rig's +X, tilted -3 deg) with Attachment (11 Downward Impact)",
+    "scripts": "none in place",
+    "animation": "Rig/AnimSaves/Chara Slashes (no markers, nothing plays it)",
+    "other": "Emitter list identical to SlashOne except Slash flipbook Rotation 60 (SlashOne -100) and one Shards emitter with flat #ff3030 instead of a #ff4242 -> #ff3030 ramp; _vfxEditorScale=1.8 on 4 pixel-smoke emitters"
+  },
+  "entry_point": "none in place: all emitters are disabled one-frame bursts with no driver",
+  "preview_setup": "Harness burst with the plugin semantics. r19 sheets from an anchored duplicate cloned on the client (rest pose, close, 1x and 0.25x). b1 (wide/front/close/close slow) first pass from the originals; b19 re-film of the close views. In CHARA-COMBO sheets SlashTwo fires at the reconstructed cue 1.033 s.",
+  "captures": [
+    "evidence/ref/CHARA-SLASH2/r19_close.jpg",
+    "evidence/ref/CHARA-SLASH2/r19_close_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/r19_close_slow.jpg",
+    "evidence/ref/CHARA-SLASH2/r19_close_slow_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b19_close.jpg",
+    "evidence/ref/CHARA-SLASH2/b19_close_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b19_close_slow.jpg",
+    "evidence/ref/CHARA-SLASH2/b19_close_slow_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_wide.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_wide_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_front.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_front_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_close.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_close_peak.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_close_slow.jpg",
+    "evidence/ref/CHARA-SLASH2/b1_close_slow_peak.jpg",
+    "evidence/ref/CHARA-COMBO/s01_wide_1x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_wide_slow_0_25x.jpg",
+    "evidence/ref/CHARA-COMBO/s01_top_1x.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays cleanly: same build as SlashOne, but from the close camera the band and rays read as a diagonal falling to the right, and b19 shows the black body of the Slash flipbook clearly as a dark crescent inside the red smear. b1_close_slow is truncated (labels stop at +0.182 s although the title says 4.4 s real); b19_close_slow covers the full span.",
+  "timing": {
+    "authored": "Identical to SlashOne: one-frame burst, lifetimes 0.05 s (flash) to 1.1 s (Specs); 77 particles.",
+    "observed": "r19_close (screen clock): visible +0.017 s, brightest +0.048 s (slow pass +0.045 s), thick band to about +0.21 s, thin line +0.24 to +0.35 s, squares and dots to +0.58 s, last specks +0.85 to +0.92 s, clear by +1.05 s. In s01_wide_slow_0_25x (clip time) the first frame with the hit is +1.050 s, 0.017 s after the 1.033 s cue.",
+    "inferred": "Same envelope as SlashOne; the tail is the same length, so in the combo the residue of hit 1 (dots and squares still visible at 0.93-0.95 s in s01) is still in the air when hit 2 fires at 1.033 s."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "_vfxEditorScale=1.8 on 4 pixel-smoke emitters: recorded, not interpreted",
+    "Cue 1.033 s is reconstructed (peak tip speed), not authored",
+    "SlashPartTwo throws its Downward Impact layers toward the rig's +X like SlashOne, while the second swing travels toward -X: whether that is intended is not confirmed",
+    "Why the band reads more diagonal than SlashOne's from the same close camera is not explained by the 10.5 deg roll difference alone (not confirmed)"
+  ],
+  "particle_budget": {"layers": 48, "burst_particles": 77, "steady_particles_estimate": 0},
+  "top_textures": [
+    "71632384972173: thin crescent arc flipbook 4x4",
+    "13997926164: jagged flame-spike breakup flipbook",
+    "93738574134166: vertical speed-streak flipbook",
+    "13463779259: soft ring with glints",
+    "8733226116: pixel cluster shrinking flipbook",
+    "115761594211230: orange square, black glyph, glow"
+  ]
+}

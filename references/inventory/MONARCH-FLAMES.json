@@ -1,0 +1,46 @@
+{
+  "key": "MONARCH-FLAMES",
+  "display_name": "Monarch Dagger Flames (red area aura)",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Auras/MonarchDaggerFlames",
+  "counts": {"emitters": 56, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "Character model with a HumanoidRootPart (a small R6 figure is visible at the centre of the sheets); every carrier hangs off HumanoidRootPart",
+    "carriers": "HumanoidRootPart/Floor y -2.99 = ground (3) -> Floor/light +0.1 (16) -> Floor/light/up +1.73 (3); HumanoidRootPart/Smoke y -2.64 (1); HumanoidRootPart/Slash Move: invisible 32 x 15 x 29 Part centred 7.5 studs up (16) + its Attachment (3); HumanoidRootPart/floor up: invisible 36 x 0.001 x 41 Part at y 0.2 (14)",
+    "scripts": "none (no script under Auras in lab:dumps/scripts)",
+    "animation": "none",
+    "other": "Structural twin of MONARCH-DAGGER: same 56 emitters, textures and numbers; only colours differ (red here, blue there)"
+  },
+  "entry_point": "All 56 emitters authored Enabled=true; run on their own in Play mode. Cue attributes exist (Slash Move layers EmitCount 1 + EmitDuration 10; dark2/dark4/dark6 EmitDelay 0.741; Smoke in1 EmitDelay 0 EmitDuration 0) but nothing in the place fires them.",
+  "preview_setup": "Native loop filmed from the original (b16 steady wide 54 / close 25 studs). shutdown/startup = harness switching emitters off and on. MONARCH-DAGGER (60 studs away) is visible in the background of most cells.",
+  "captures": [
+    "evidence/ref/MONARCH-FLAMES/b16_wide_steady.jpg",
+    "evidence/ref/MONARCH-FLAMES/b16_close_steady.jpg",
+    "evidence/ref/MONARCH-FLAMES/b16_wide_shutdown.jpg",
+    "evidence/ref/MONARCH-FLAMES/b16_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays as a dense steady loop. Sheets are contaminated by the blue twin in the background and, in shutdown, by its slashes entering frame; read colour carefully.",
+  "timing": {
+    "authored": "Persistent. Slash layers life 0.1-0.65 s at rates 8.3-38.3 per layer; floor discs life 1.2-1.6 s; floor-up risers 0.37-1.85 s; smoke 2 s.",
+    "observed": "Steady (approximate): new slash arcs every frame, no repeat visible. Startup: first cell (about 0.03 s) is empty, slashes from about 0.16 s, ground disc builds from about 0.55-0.7 s, full by about 1.0-1.2 s. Shutdown: slashes thin out over about 0.35 s and the last arcs and dark smoke are gone by about 0.45 s, ground disc fades through about 0.9-1.2 s and is gone by about 1.3 s.",
+    "inferred": "Short-life high-rate slashes give an instant on/off read; the long-life ground and smoke give the tail."
+  },
+  "loop": {
+    "entry": "Harness-driven on: slashes within about 0.16 s, ground disc after about 0.6 s (discs are born at size 0 and transparency 1).",
+    "cycle": "No period; random slash arcs (rotation -360..360) every frame over a stable ground disc.",
+    "exit": "Harness-driven off: slashes die out over about 0.4 s, ground fades by about 1.3 s."
+  },
+  "unresolved": ["SMOOTHSEQUENCE_Size", "EmitCount/EmitDelay/EmitDuration cues (not fired natively)", "Smoke in1 shape 'Box/Rig' on an Attachment"],
+  "particle_budget": {"layers": 56, "burst_particles": 4, "steady_particles_estimate": 591},
+  "top_textures": [
+    "13780268621: 4x4 bright crescent arcs",
+    "13580369776: 4x4 small crescent slivers",
+    "119594293639898: 4x4 soft wispy smoke",
+    "110554097121962: cracked energy ring wisps",
+    "421935851: spiky grass-like burst",
+    "122460061985642: thin crescent ring arc"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; startup: slashes in first cell -> first cell empty, slashes from 0.16 s, ground builds from ~0.6 s (was 0.7); shutdown: slashes gone 0.16 -> ~0.4 s, ground 1.2 -> ~1.3 s. Steady claims unchanged."
+}

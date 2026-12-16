@@ -1,0 +1,47 @@
+{
+  "key": "ARZIE-BLUE",
+  "display_name": "Blue arzie (hue-shifted copy of the purple arzie)",
+  "category": "explosion",
+  "kind": "playable effect",
+  "instance_path": "Workspace/blue arzie",
+  "counts": {"emitters": 35, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Root 'blue arzie' (unanchored in the original, per the capture notes) with one Attachment 'Explode' at local (0, 0, 0), world (-142.5, 10, -167.9), holding all 35 emitters",
+    "scripts": "none (no lab:dumps/scripts folder for the arzies)",
+    "animation": "",
+    "other": "Same 35 layers as ARZIE-PURPLE; only colour, Brightness, position and child order differ"
+  },
+  "entry_point": "none in place: no emitter is Enabled and there is no script; every layer carries only an EmitCount attribute (no EmitDelay)",
+  "preview_setup": "anchored duplicate of 'blue arzie' cloned on the client; capture harness fired every EmitCount at time 0 (plugin semantics). r02 wide (48 studs), close (31) and close slow x0.25; b02 filmed from the original, which sat on the floor in that sheet.",
+  "captures": [
+    "evidence/ref/ARZIE-BLUE/r02_wide.jpg",
+    "evidence/ref/ARZIE-BLUE/r02_close.jpg",
+    "evidence/ref/ARZIE-BLUE/r02_close_peak.jpg",
+    "evidence/ref/ARZIE-BLUE/r02_close_slow.jpg",
+    "evidence/ref/ARZIE-BLUE/r02_close_slow_peak.jpg",
+    "evidence/ref/ARZIE-BLUE/b02_close.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays fully with the same beats as the purple one in royal blue, with a whiter core and slate-grey rocks; ARISE glows pale cyan-white. In r02 the anchored duplicate sits at the authored y 10 and the burst hangs above the floor with rocks dropping below it; in b02 the original is on the floor and the flat flash reads as a large white disc (0.047-0.15 s).",
+  "timing": {
+    "authored": "Identical to ARZIE-PURPLE: one burst at 0, lifetimes 0.12-2 s, Arise 1.3 s, Rock6 0.4-2 s with gravity -52.2.",
+    "observed": "Screen clock. 0.017 s small core; 0.05-0.09 s ring flash (seen edge-on in r02); 0.11-0.4 s main blast; ARISE from about 0.25 s, alone 0.8-1.12 s, thin line at 1.275 s, gone by 1.41 s.",
+    "inferred": "Same timing as purple within sheet precision, as expected from identical lifetimes."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "Root part type and anchoring taken from the capture notes, not from a dump read here",
+    "Direction of derivation (purple -> blue or blue -> purple) is inferred, not recorded",
+    "Floor height under the y 10 root not confirmed"
+  ],
+  "particle_budget": {"layers": 35, "burst_particles": 313, "steady_particles_estimate": 0},
+  "top_textures": [
+    "76217079921610: renders blank on wall; ARISE word in sheets (inferred)",
+    "85403020583447: 2x2 grey rock chunks",
+    "16892247104: radial spiky starburst ring",
+    "124005197513236: off-centre soft dot",
+    "11799607237: 8x8 small dark smoke tufts",
+    "16877873829: 8x8 grid of small rings"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "key": "LOVE-SKILL",
+  "display_name": "Love skill (heart charge + pink burst)",
+  "category": "explosion",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Love/LoveSkill",
+  "counts": {"emitters": 292, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "Workspace/Love R6 dummy stands at the centre (LOVE-RIG); LoveSkill is not welded or attached to it",
+    "carriers": "LoveSkill part (2.15 stud cube, 4 emitters); 17 DebrisNN parts (1.72 x 0.52 x 0.86, 12 emitters each) on a ring of radius 8.9-9.7 studs, 0.8-1.1 studs below the pivot; attachments Attachment (2), VFX2 (16), VFX2/Attachment (2 hearts, 7 studs up), VFX (47), VFX/Attachment (15), VFX/Crescents (2)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "all parts unanchored and CanCollide false: they fall out of the world in Play mode"
+  },
+  "entry_point": "none in place (no script; all 292 emitters authored Enabled=false; cue attributes EmitDelay/EmitCount/EmitDuration only)",
+  "preview_setup": "anchored duplicate of Love/LoveSkill cloned on the client; capture harness fired the cue attributes with the plugin semantics (169 emitters without EmitDelay treated as 0). r05/r06 sky + grey floor, r06 also 0.5x slow; r07 dark backdrop; s02b impact group (VFX, 1.7 s cue) alone and in context, 1x and 0.25x; s03 ring / centre / VFX2 isolated; s07 impact group split by lifetime band, sky and dark",
+  "captures": [
+    "evidence/ref/LOVE-SKILL/r05_wide.jpg",
+    "evidence/ref/LOVE-SKILL/r05_wide_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r05_close.jpg",
+    "evidence/ref/LOVE-SKILL/r05_close_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r05_top.jpg",
+    "evidence/ref/LOVE-SKILL/r05_top_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r06_side.jpg",
+    "evidence/ref/LOVE-SKILL/r06_side_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r06_wide_slow.jpg",
+    "evidence/ref/LOVE-SKILL/r06_wide_slow_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r07_wide_bg_dark.jpg",
+    "evidence/ref/LOVE-SKILL/r07_wide_bg_dark_peak.jpg",
+    "evidence/ref/LOVE-SKILL/r07_close_bg_dark.jpg",
+    "evidence/ref/LOVE-SKILL/r07_close_bg_dark_peak.jpg",
+    "evidence/ref/LOVE-SKILL/s02b_impact_alone_wide_1x.jpg",
+    "evidence/ref/LOVE-SKILL/s02b_impact_alone_close_1x.jpg",
+    "evidence/ref/LOVE-SKILL/s02b_impact_alone_wide_slow_0_25x_first_0_7s.jpg",
+    "evidence/ref/LOVE-SKILL/s02b_impact_in_context_wide_1x.jpg",
+    "evidence/ref/LOVE-SKILL/s03_ring_only_wide.jpg",
+    "evidence/ref/LOVE-SKILL/s03_ring_only_top.jpg",
+    "evidence/ref/LOVE-SKILL/s03_centre_only_top.jpg",
+    "evidence/ref/LOVE-SKILL/s03_VFX2_only_wide.jpg",
+    "evidence/ref/LOVE-SKILL/s03_VFX2_only_top.jpg",
+    "evidence/ref/LOVE-SKILL/s03_charge_ring_centre_VFX2_wide.jpg",
+    "evidence/ref/LOVE-SKILL/s07_impact_band_life_0_3s.jpg",
+    "evidence/ref/LOVE-SKILL/s07_impact_band_0_3-1_0s.jpg",
+    "evidence/ref/LOVE-SKILL/s07_impact_band_1_0s.jpg",
+    "evidence/ref/LOVE-SKILL/s07_impact_all_bands.jpg",
+    "evidence/ref/LOVE-SKILL/s07_impact_all_bands_dark.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Played fully from the anchored duplicate in every view: ring + heart charge, whiteout hit at 1.78-1.83 s, pink spray and dark smoke tail clear by about 4.2-4.6 s. Nothing broken; the originals would fall out of the world because no part is anchored.",
+  "timing": {
+    "authored": "cue groups: 169 emitters no EmitDelay + 35 at 0 (ring windows 1.3 s, centre 1.3/2 s windows, 2 heart bursts life 1.82); 15 VFX2 at 0.1 s (1.3 s windows); 64 VFX at 1.7 s (62 one-frame bursts, windows 0.1 and 0.15 s). Last particle authored to die at 5.54 s; 90 % of layers end by 2.61 s",
+    "observed": "screen clock (r05/r06/r07): first spark 0.05-0.08 s, horizontal lens streak 0.11-0.16 s, heart readable from about 0.29 s, charge holds 0.4-1.35 s, thins 1.4-1.7 s, whiteout peak 1.79-1.83 s (all views), pink spray 2.1-2.8 s, dark smoke 2.7-3.7 s, faint at 4.15 s, clear by 4.6 s. Impact group alone (s02b): white at +0.017, white through +0.10, pink mass +0.2-0.75, smoke faint +2.6, clear +2.8 after its cue",
+    "inferred": "about 0.09-0.13 s between the 1.7 s cue and the brightest frame; the 0.3-0.4 s thinning before the hit comes from the 1.3/1.4 s window ends, not from a separate authored pause"
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "EmitType=attribute on 5 VFX emitters (imp, m, spec 13712002093, w x2)",
+    "TimeScale_Duration=0.1 on 23 emitters; TimeScale_Start/End=1 on 2 (f, r)",
+    "169 ring/centre emitters have no EmitDelay attribute (filmed as delay 0)",
+    "Debris65 and Debris90 sit at the same position (double density on one side); purpose not confirmed",
+    "VFX/Attachment emitter 'a' with sparkles_main.dds has lifetime 0 and rate 0 (emits nothing visible)"
+  ],
+  "particle_budget": {"layers": 292, "burst_particles": 824, "steady_particles_estimate": 0},
+  "top_textures": [
+    "619393574: photo cumulus cloud, soft edges",
+    "117237341935346: heart flipbook breaking into fragments",
+    "1053548563: thin vertical needle spike pair",
+    "15269497616: cartoon splash blob flipbook",
+    "12333067034: painted rock chunks 2x2",
+    "8073306083: dark smoke puff 8x8 flipbook"
+  ]
+}

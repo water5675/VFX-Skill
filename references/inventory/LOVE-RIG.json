@@ -1,0 +1,25 @@
+{
+  "key": "LOVE-RIG",
+  "display_name": "Love model (R6 dummy holding LoveSkill)",
+  "category": "container",
+  "kind": "data container",
+  "instance_path": "Workspace/Love",
+  "counts": {"emitters": 0, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "R6 dummy: Head (SpecialMesh + face Decal), Torso, 2 arms, 2 legs, HumanoidRootPart (anchored, transparent), Humanoid RigType R6, HumanoidDescription + 6 BodyPartDescription, 6 Motor6D",
+    "carriers": "none of its own; child LoveSkill holds all 292 emitters (see LOVE-SKILL)",
+    "scripts": "none",
+    "animation": "none (no Animator, no KeyframeSequence, no AnimSaves)",
+    "other": "the LOVE-RIG layer table lists the same 292 LoveSkill emitters because it scans the whole model"
+  },
+  "entry_point": "none in place",
+  "preview_setup": "not filmed on its own; the dummy is visible standing in the centre of every LOVE-SKILL sheet",
+  "captures": [],
+  "coverage": "Structure inspected",
+  "test_result": "Nothing playable beyond LoveSkill: no emitters, beams, trails, sounds, scripts or animations outside it. The dummy stands (HumanoidRootPart anchored); LoveSkill is not welded to it.",
+  "timing": {"authored": "", "observed": "", "inferred": ""},
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [],
+  "particle_budget": {"layers": 0, "burst_particles": 0, "steady_particles_estimate": 0},
+  "top_textures": []
+}

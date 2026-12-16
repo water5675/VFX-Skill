@@ -1,0 +1,18 @@
+{
+  "key": "LQ-REDHEARTFIRE", "display_name": "Aura Red Heart Fire (neon hearts and ember wisps on every body part)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_RedHeartFire",
+  "counts": {"emitters": 61, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy; emitters sit directly on 15 body MeshParts (Head, UpperTorso, LowerTorso, both arms, hands, legs, feet)", "carriers": "Head (3), UpperTorso (4), LowerTorso (4), each limb/hand/foot (4 each, 13 parts), HumanoidRootPart/Attachment at -2.7 studs (2)", "scripts": "none", "animation": "none", "other": "none"},
+  "entry_point": "none needed: all 61 emitters are authored Enabled (EmitCount 30 or 9 and EmitDuration 0 attributes exist but the layers run on their Rate)",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off",
+  "captures": ["evidence/ref/LQ-REDHEARTFIRE/b31_wide_steady.jpg", "evidence/ref/LQ-REDHEARTFIRE/b31_close_steady.jpg", "evidence/ref/LQ-REDHEARTFIRE/b31_wide_shutdown.jpg", "evidence/ref/LQ-REDHEARTFIRE/b31_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own: pink outline hearts rise continuously and red ember wisps glow around grey slabs. The dummy itself reads as a few grey blocks in these sheets, so the aura silhouette is hard to judge. Other auras (orange-pink burst at right, pale ghost figure behind) share the frame.",
+  "timing": {"authored": "No EmitDelay; EmitDuration 0 and EmitCount 30/9 on the layers; lifetimes 0.2 to 1.3 s", "observed": "Hearts drift up for about 1 to 1.5 s and fade; embers flicker; density keeps constant over 2.2 s with larger hearts appearing near the end of the close sheet", "inferred": "Lifetime 1.3 s means full density about 1.3 s after start"},
+  "loop": {"entry": "Startup sheet (b31_wide_startup, harness): empty to about +0.15 s, first red spark at about +0.3 s, first hearts at about +0.4-0.55 s, full heart cloud by about +1.0 s", "cycle": "no authored cycle; continuous", "exit": "Harness-driven: shutdown sheet shows embers gone by about +0.45 s and the last hearts gone by about +1.0 s"},
+  "unresolved": ["EmitCount / EmitDuration=0 attributes on Enabled emitters", "Why the dummy reads as grey slabs in the sheets (not investigated)"],
+  "particle_budget": {"layers": 61, "burst_particles": 906, "steady_particles_estimate": 230},
+  "top_textures": ["71361577926659 4x4 neon heart outline flipbook", "16867567145 4x4 curled flame wisps", "14066311352 8x8 tiny faint dots", "9997556038 soft round dot"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; no existing claim changed (embers gone ~0.45 s, last hearts ~1.0 s, larger hearts late in close sheet); startup sheet read (first spark ~0.3 s, hearts ~0.4-0.55 s, full ~1.0 s) and added to captures."
+}

@@ -1,0 +1,20 @@
+{
+  "key": "LQ-DARKROGER",
+  "display_name": "Aura Dark Roger",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_DarkRoger",
+  "counts": {"emitters": 27, "beams": 0, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "R15 rig with 15 body MeshParts (a grey blocky figure is visible inside the aura in the close sheet)", "carriers": "LeftHand/Attachment (8 emitters), RightHand/Attachment (8), LeftHand and RightHand parts (1 each), UpperTorso (7), HumanoidRootPart/Attachment at (0,0.54,2.79) in front of the rig (2)", "scripts": "none", "animation": "none", "other": "PointLight on UpperTorso (0.51, 0.36, 1; brightness 1, range 8)"},
+  "entry_point": "none in place: all 27 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off). The front sheet is mostly covered by a huge neighbouring orange effect.",
+  "captures": ["evidence/ref/LQ-DARKROGER/b38_wide_steady.jpg", "evidence/ref/LQ-DARKROGER/b38_close_steady.jpg", "evidence/ref/LQ-DARKROGER/b38_front_steady.jpg", "evidence/ref/LQ-DARKROGER/b38_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays and reads well: a rig-sized purple flame mass with black outlines and hot pink-white core, a dark bear-head decal at the side, drifting black smoke and small black bat-like silhouettes underneath. The front sheet is blocked by a large neighbouring orange effect.",
+  "timing": {"authored": "Continuous; hand flame 0.1-2 s, torso fog 0.1-0.5 s, bear head decal lifetime 1 s", "observed": "Steady sheet: constant churn for 2.2 s; shutdown sheet: purple mass shrinks from about 0.3 s, bear head silhouette remains until about 0.9 s, everything gone by about 1.1 s", "inferred": "The bear head lasting longer than the flames matches its 1 s lifetime versus 0.1-0.5 s on the flame layers"},
+  "loop": {"entry": "Not filmed for this key (startup sheet not opened)", "cycle": "No slow cycle; flames flicker constantly and the bear head decal is re-emitted at rate 4 per second", "exit": "Shutdown sheet (harness): flames collapse by about 0.6 s, bear head last to fade at about 0.9 s"},
+  "unresolved": ["Origin of the black bat-like specks (texture 17006172452 looks unrelated on the wall; not confirmed)", "texture 16879669505 appears empty on the wall though used with an 8x8 flipbook"],
+  "particle_budget": {"layers": 27, "burst_particles": 0, "steady_particles_estimate": 209},
+  "top_textures": ["107967854131144 - white roaring bear head silhouette", "11163763158 - 4x4 round flame blobs", "13013256540 - 4x4 soft smoke puffs", "13145063652 - 4x4 solid jagged flame shapes", "15413764911 - 4x4 flame lick fragments", "16879789169 - soft round glow dot"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets (b38_close_steady, b38_front_steady); no claim changed (purple mass with black outline and pink-white chest core, bear-head decal at left, bats below, rig visible inside; front sheet covered by the orange effect)."
+}

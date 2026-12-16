@@ -1,0 +1,49 @@
+{
+  "key": "TRAIL-9",
+  "display_name": "Trail Pack / Part[8] (violet flame ribbon with flaring head)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[8]",
+  "counts": {"emitters": 13, "beams": 0, "trails": 5, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[8] (3.54 x 1 x 2, Transparency 1, Anchored, upright) holds 8 emitters and all 5 Trails; Attachment[3]/0 (centre) holds 5 locked flare/glow emitters. Trail attachments on the part's X axis at -1.575, 0, 0, +1.575 (spacing 1.58 or 3.15 studs); trail pairs not resolvable by name.",
+    "scripts": "Trail Pack/Part[8]/Script (lab:dumps/scripts/Trail_Pack/150_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Same 5-trail stack as TRAIL-2 (18227878318, 18227822694, 3x 18568378162) recoloured violet"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27, top-down 54 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-9/b24_wide_steady.jpg",
+    "evidence/ref/TRAIL-9/b24_close_steady.jpg",
+    "evidence/ref/TRAIL-9/b24_top_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a pink-violet ribbon with darker violet flame licks and pale violet smoke, a white flare flickering at the head. The top-down sheet shows the ribbon covers about half the circle, thin and even, brightest at the head.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s; flames life 0.25-0.75 s rate 20 x4; smoke 0.8-1.2 s; specs 0.5-1 s rate 89 x2; flares/glows life 0.1-0.3 s rate 20-53, locked; mover 3 rad/s.",
+    "observed": "Recorder clock. Top view: the arc spans about 180 degrees at every sample, consistent with 45 studs of ribbon on a 94-stud circle; the head flare pulses frame to frame. Close sheet: the ribbon passes the camera at about 1.9 s and 4.2 s (period about 2.3 s, approximate).",
+    "inferred": "Head flares at 0.1-0.3 s life and rate 20-53 renew several times per second, so the head shimmers while the ribbon stays steady."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.1-2.3 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pairs not resolvable by name",
+    "Trail textures 18227878318 / 18227822694 blank on wall page 14",
+    "Flare textures 13711999895, 13887205600, 14128174572 not viewed"
+  ],
+  "particle_budget": {"layers": 18, "burst_particles": 0, "steady_particles_estimate": 240},
+  "top_textures": [
+    "18568378162: white jagged flame cut-out shape",
+    "15719960552: 4x4 crescent claw flame shapes",
+    "13712007292: 4x4 curling smoke wisps",
+    "15887200134: 2x2 square pixel sparks",
+    "13712004045: soft white round glow",
+    "13711999895: not viewed"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b24_close_steady and b24_top_steady; no claim changed (flame licks at close 1.90, 2.17 and 4.17 s; ribbon passes the camera at about 1.9 s and 4.2 s; top view arc about half the circle)."
+}

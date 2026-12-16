@@ -1,0 +1,45 @@
+{
+  "key": "AQUA-PART",
+  "display_name": "Aquatic bubble and spec volume",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/AquaticOpenSource/Part",
+  "counts": {"emitters": 10, "beams": 0, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {
+    "rig": "none of its own; placed on the AQUA-AURA rig (centre 71.3, 2.5, -5)",
+    "carriers": "one invisible 5 x 5 x 5 Part (Transparency 1) holding all 10 emitters (Box shape, emission Top or Bottom); child Attachment 6.2 studs up holding the SpotLight",
+    "scripts": "none",
+    "animation": "none",
+    "other": "SpotLight brightness 5, range 10, colour #1198ff"
+  },
+  "entry_point": "All 10 emitters authored Enabled=true; run on their own in Play mode.",
+  "preview_setup": "Native loop filmed together with AQUA-AURA (b15 steady wide 16 / close 7 studs). shutdown/startup = harness switching only this Part's emitters while the rig kept running.",
+  "captures": [
+    "evidence/ref/AQUA-PART/b15_wide_steady.jpg",
+    "evidence/ref/AQUA-PART/b15_close_steady.jpg",
+    "evidence/ref/AQUA-PART/b15_wide_shutdown.jpg",
+    "evidence/ref/AQUA-PART/b15_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays cleanly. Its contribution is only visible as the difference in the shutdown/startup sheets, because the rig's water skin and floor pool stay on.",
+  "timing": {
+    "authored": "Persistent; lifetimes 1-2 s; rates 10-40.",
+    "observed": "Shutdown (approximate): bubbles and specs thin out by about 1 s and the last few specs are gone by about 1.5 s, rig unchanged. Startup: specs and bubbles appear over about 0.5-1 s.",
+    "inferred": "Every layer fades in to mid-life, so the volume breathes rather than pops."
+  },
+  "loop": {
+    "entry": "Harness-driven on: sparkle builds over about 1 s.",
+    "cycle": "No period; random bubble pops (size spike 0.37 -> 1.12 -> 0.31 at mid-life) every few frames.",
+    "exit": "Harness-driven off: clears in about 1-2 s."
+  },
+  "unresolved": [],
+  "particle_budget": {"layers": 10, "burst_particles": 0, "steady_particles_estimate": 500},
+  "top_textures": [
+    "129193843051009: 4x4 small bubble rings",
+    "16866011849: 4x4 small glowing orbs",
+    "123266658426840: 8x8 faint horizontal wave specks",
+    "106048361727685: thin glowing vertical streak"
+  ],
+  "evidence_recheck": "",
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: last specs seen until about 1.5 s (was about 1 s); startup claim kept (specs build by about 1 s); could not confirm exact startup start because specs are tiny at wide view."
+}

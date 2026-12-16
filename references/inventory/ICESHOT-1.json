@@ -1,0 +1,53 @@
+{
+  "key": "ICESHOT-1",
+  "display_name": "Ice shot 1 (sigil muzzle, frost stream, crystal impact)",
+  "category": "projectile",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Model/ShotEf",
+  "counts": {"emitters": 64, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part '.' 7 x 7 x 36.45 at (-40.3, 8.14, -345), Transparency 1, 6 stream layers emitting from its Back face; Attachment at local (0, 0, -17.1) = muzzle end, world z -362, 17 layers incl. the Enabled Sigil; part Ice3 (unanchored in the original) with attachments Ice3/1 (world (-40.6, 5.49, -292), 30 impact layers) and Ice3/Smoke (world (-40.6, 7.91, -294), 11 mist layers). Muzzle-to-impact distance about 70 studs along +z.",
+    "scripts": "none (no lab:dumps/scripts folder for Model)",
+    "animation": "",
+    "other": "One of six near-identical shots in Workspace/Model (see ICESHOT-2..6, ICE-BARRAGE)"
+  },
+  "entry_point": "none in place: only the Sigil emitter is authored Enabled (rate 17.2) and runs on its own; the other 63 layers carry EmitCount with EmitDelay 0 and need a driver to fire them",
+  "preview_setup": "anchored duplicate of Workspace/Model/ShotEf cloned on the client (Ice3 is unanchored in the original); capture harness fired every EmitCount at EmitDelay 0 (plugin semantics); the Enabled Sigil ran natively on the duplicate. r09 sheets wide (84 studs), close (56) and close slow x0.25; b09 sheets filmed from the original while its Ice part was falling.",
+  "captures": [
+    "evidence/ref/ICESHOT-1/r09_wide.jpg",
+    "evidence/ref/ICESHOT-1/r09_wide_peak.jpg",
+    "evidence/ref/ICESHOT-1/r09_close.jpg",
+    "evidence/ref/ICESHOT-1/r09_close_peak.jpg",
+    "evidence/ref/ICESHOT-1/r09_close_slow.jpg",
+    "evidence/ref/ICESHOT-1/r09_close_slow_peak.jpg",
+    "evidence/ref/ICESHOT-1/b09_close.jpg"
+  ],
+  "coverage": "Reconstructed preview observed",
+  "test_result": "Plays cleanly: white spiky flash at the muzzle and a white star at the impact on frame 1, an ice-blue orb about 25-35 studs across at about 0.1 s, a white frost stream between them, dark-blue shards and glints to about 1.3 s, faint mist to about 2 s. The duplicate's own sigil fades in over about 0.5 s because it starts emitting at clone time; five sigils of the other shots are already lit.",
+  "timing": {
+    "authored": "All 64 layers EmitDelay 0 (23 with EmitDuration absent, 41 with EmitDuration 0 = bursts). Lifetimes: flashes 0.058-0.128 s (HIT EFFECTS 2, ParticleEmitter1, particle10, Images/3333), rings 0.28-0.5 s, swirl shells 0.45-1.64 s, glints 0.58-1.75 s (SparksLinger, Starts), stream sparks 1.5 s, mist smh 1.79-3.35 s. Sigil steady: life 1.17 s, rate 17.2.",
+    "observed": "Screen clock. +0.006 s white spiky starburst at the impact and white flash at the muzzle (slow sheet 0.006-0.05 s); orb fullest 0.09-0.11 s; orb breaks into dark-blue shards and glints 0.2-0.4 s; stream visible 0.04-0.65 s; sparkles until about 1.3 s; faint mist to about 2 s; from 2.3 s only the sigils remain.",
+    "inferred": "Muzzle flash and impact start together (both delay 0), so the shot reads as an instant hit, not a travelling projectile; the 3.35 s mist tail is too faint (transparency 0.9 -> 1) to read in the sheets."
+  },
+  "loop": {"entry": "", "cycle": "", "exit": ""},
+  "unresolved": [
+    "TimeScale_Start/End/Duration on every Ice3 layer (0.0552, 0.13, 0.1) - not confirmed",
+    "Size_Curve, Transparency_Curve, Size_End=20, SMOOTHSEQUENCE_Size on the Ice3/1 ring layers",
+    "EmitType=attribute on particle13, particle15, particle2, particle6, particle8",
+    "Amount=0 on Images/171443688123846323, Images/e2, SparksLinger x2, Starts",
+    "BaseEmitCount=3.38, BaseRate=12.7 on smh",
+    "particle16 authored Transparency const -50; its visual effect is not confirmed",
+    "Which sigil belongs to the original ShotEf before the duplicate fires is not confirmed (five lit discs at t<0)",
+    "Sigil also carries EmitCount 3; whether any driver ever bursts it is not confirmed"
+  ],
+  "particle_budget": {"layers": 64, "burst_particles": 568, "steady_particles_estimate": 20},
+  "top_textures": [
+    "17334135713: tiny off-centre soft dot",
+    "17323225068: 4x4 spiky frost ring burst",
+    "75751709312199: blue rune magic circle",
+    "127136593142768: jagged radial white starburst",
+    "10198439352: 4x4 spiky star bursts",
+    "138231890129613: 4x4 white puff clouds"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "LQ-PUMPK", "display_name": "Aura Pumpk (orange embers, black smoke and bats)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_pumpk",
+  "counts": {"emitters": 23, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy; emitters on UpperTorso, Head and the hands' attachments", "carriers": "LeftHand/Attachment (6) and RightHand/Attachment (6), UpperTorso MeshPart (5), UpperTorso/Attachment (4), Head (2; part transparency 1)", "scripts": "none", "animation": "none", "other": "EmitType=attribute on one Circle emitter (unresolved)"},
+  "entry_point": "none needed: all 23 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off",
+  "captures": ["evidence/ref/LQ-PUMPK/b31_wide_steady.jpg", "evidence/ref/LQ-PUMPK/b31_close_steady.jpg", "evidence/ref/LQ-PUMPK/b31_wide_shutdown.jpg", "evidence/ref/LQ-PUMPK/b31_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own. In the wide sheet it is a small orange ember puff with black smoke; bats and smoke are readable only in the close sheet. Another bright aura sits in front of the camera in the close sheet.",
+  "timing": {"authored": "No EmitDelay/EmitDuration of note; lifetimes 0.1 to 3 s (Circle rings 1-3 s)", "observed": "Embers flicker at 0.1-0.5 s; black smoke drifts about 1 to 2 s; a bat flies through roughly every 0.3 to 0.5 s in the close sheet", "inferred": "Smoke (lifetime up to 3 s) is the slowest element and sets the time to full density"},
+  "loop": {"entry": "Startup sheet (b31_wide_startup, harness): first red spike at the block at about +0.14 s, embers and black smoke from about +0.4 s, full puff by about +0.9 s", "cycle": "no authored cycle; continuous", "exit": "Harness-driven: embers and smoke are gone by about +0.45 to +0.65 s in the shutdown sheet"},
+  "unresolved": ["EmitType=attribute on a Circle emitter", "Textures 14687560696, 17006081258 (bats seen in sheet) and 117243679200566 are blank or nearly blank on the wall"],
+  "particle_budget": {"layers": 23, "burst_particles": 131, "steady_particles_estimate": 98},
+  "top_textures": ["13013256540 4x4 grey wispy smoke puffs", "93312079157280 4x4 jagged flame spikes", "16879789169 soft round glow", "15333825012 4x4 flat smoke streaks", "12110213243 4x4 pale blue blobs", "115257157082446 4x4 small ring sparks"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; removed claim that the first shutdown cell is reused from the close sheet (it is a wide frame); shutdown gone ~0.45-0.65 s, steady bat/smoke claims unchanged; startup sheet read (red spike ~0.14 s, smoke ~0.4 s, full ~0.9 s) and added to captures."
+}

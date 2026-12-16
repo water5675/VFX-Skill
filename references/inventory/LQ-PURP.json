@@ -1,0 +1,18 @@
+{
+  "key": "LQ-PURP", "display_name": "Aura Purp (pink wing, halo and ground ring)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_Purp",
+  "counts": {"emitters": 37, "beams": 0, "trails": 0, "lights": 2, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy; 15 body MeshParts carry two emitters each", "carriers": "15 body parts (2 emitters each = 30), HumanoidRootPart/Circle attachment at -2.4 studs (ground ring, 1 emitter + PointLight), Head/Halo (1) and Head/Halo/Rain (1), Feather Left/Right attachments (1 each), UpperTorso Wing Left/Right attachments (1 each)", "scripts": "none", "animation": "none", "other": "Wing emitter texture 82114954422305, ring texture 16509197144 and halo texture 10365549270 are blank on the wall"},
+  "entry_point": "none needed: all 37 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off (3.2 s sheet)",
+  "captures": ["evidence/ref/LQ-PURP/b32_wide_steady.jpg", "evidence/ref/LQ-PURP/b32_close_steady.jpg", "evidence/ref/LQ-PURP/b32_wide_shutdown.jpg", "evidence/ref/LQ-PURP/b32_wide_startup.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own: white wing glow on one side, a pink swirling ground ring, a halo and faint pink crackle on the body. No breakage. The bright wing is overexposed to plain white in the close sheet.",
+  "timing": {"authored": "No EmitDelay or EmitDuration; ring and body flipbooks loop at 30 fps (ring 4x4 = 16 frames, about 0.53 s per pass); lifetimes 0.5 to 5 s", "observed": "Ring rotates and pulses continuously; wing glow constant; body crackle flickers at about 0.5 s", "inferred": "Halo rain lifetime 5 s sets the slowest layer"},
+  "loop": {"entry": "Startup sheet (b32_wide_startup, harness): nothing on the rig until about +0.3 s, pale pink wing from about +0.42 s, halo about +0.55 s, wing white by about +0.8 s, ground ring from about +1.05 s (full set by about +1.1 s)", "cycle": "no authored cycle; continuous, ring flipbook about 0.53 s per pass", "exit": "Harness-driven: ring and body crackle are gone by about +0.65 s; the wing fades from white to pale pink (about +1.3-1.5 s) and is gone by about +1.7 s; the halo is gone by about +1.0 s"},
+  "unresolved": ["Why the wing glow has a larger apparent size (about 5 studs tall) than the authored emitter Size 2 (not investigated)", "Textures 82114954422305, 16509197144 and 10365549270 not viewable on the wall"],
+  "particle_budget": {"layers": 37, "burst_particles": 0, "steady_particles_estimate": 566},
+  "top_textures": ["16503694665 8x8 tiny faint crescent marks", "115361100558524 single white feather", "7216979420 soft horizontal streak blur", "82114954422305 blank on wall (not viewed)", "16509197144 blank on wall (not viewed)", "10365549270 blank on wall (not viewed)"],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: wing gone +1.5 s -> ~+1.7 s (pale pink still at 1.52 s), halo gone ~1.0 s, ring/crackle ~0.65 s unchanged; startup sheet read (wing ~0.42 s, halo ~0.55 s, ring ~1.05 s) and added to captures; steady claims unchanged."
+}

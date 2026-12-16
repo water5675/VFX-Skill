@@ -1,0 +1,44 @@
+{
+  "key": "LQ-SAIYAN",
+  "display_name": "Aura_Saiyan",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_Saiyan",
+  "counts": {"emitters": 5, "beams": 0, "trails": 0, "lights": 0, "scripts": 0},
+  "dependencies": {
+    "rig": "R15 dummy (15 body MeshParts)",
+    "carriers": "HumanoidRootPart/Attachment[1] (3 emitters, 2.75 studs below the root = feet), Attachment[2] (1 emitter, 1.4 above the root = head), UpperTorso (1 emitter)",
+    "scripts": "none",
+    "animation": "none",
+    "other": "none"
+  },
+  "entry_point": "none needed: all 5 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native loop on the original rig in Play mode, anchored; wide camera 19 studs, close camera 8 studs; 2.2 s real time per steady sheet. The shutdown sheet (0.7 s) is harness-driven; all its cells are wide frames. Other auras (a white-blue glow with flakes in front, red wings behind, purple lightning) share the frame.",
+  "captures": [
+    "evidence/ref/LQ-SAIYAN/b26_wide_steady.jpg",
+    "evidence/ref/LQ-SAIYAN/b26_close_steady.jpg",
+    "evidence/ref/LQ-SAIYAN/b26_wide_shutdown.jpg",
+    "evidence/ref/LQ-SAIYAN/b26_wide_startup.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays on its own: orange flame sheets rolling up from the feet and a blown-out white-yellow flame mass. Framing is poor: the rig is not clearly visible and neighbouring auras overlap, so which pixels belong to which layer is uncertain.",
+  "timing": {
+    "authored": "No EmitDelay or EmitDuration; lifetimes 0.1-0.5 s (very short); two emitters at 200 per s. EmitCount attributes (100 on three layers) were not fired in native playback.",
+    "observed": "Flames restart constantly with no beat over 2.2 s; on shutdown the flame mass shrinks over about 0.2 s (small by +0.15 s, embers only at +0.22 s) and is gone by about +0.3 s (b batch, approximate).",
+    "inferred": "Fast exit follows the 0.1-0.5 s lifetimes."
+  },
+  "loop": {
+    "entry": "Startup sheet (b26_wide_startup, harness): no fire at +0.014 s, first small flame at about +0.15 s, full flame mass by about +0.4-0.55 s.",
+    "cycle": "Continuous: 200 particles per second from two layers with 0.2-0.5 s lives; the look is a rolling flame, not a beat.",
+    "exit": "Harness-driven: fire gone in about 0.3 s."
+  },
+  "unresolved": ["Which layers draw the white-yellow flame mass seen at left in the close sheet (neighbouring auras overlap)", "EmitCount attributes on three layers (not fired natively)"],
+  "particle_budget": {"layers": 5, "burst_particles": 0, "steady_particles_estimate": 132},
+  "top_textures": [
+    "17006181290: pointed flame tongues flipbook 4x4",
+    "13013256540: soft smoke puffs flipbook 4x4 (2 emitters)",
+    "8133845150: thin vertical streak shards",
+    "116213970344441: flame outline shapes flipbook 2x2"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt sheets; shutdown: collapses within 0.1 s -> shrinks over ~0.2 s (gone ~0.3 s kept); removed claim that the first two shutdown cells are carry-over from the close sheet (all wide); startup sheet read (first flame ~0.15 s, full ~0.4-0.55 s) and added to captures; steady claims unchanged."
+}

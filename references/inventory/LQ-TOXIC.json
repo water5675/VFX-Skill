@@ -1,0 +1,19 @@
+{
+  "key": "LQ-TOXIC",
+  "display_name": "Toxic aura",
+  "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/toxic aura",
+  "counts": {"emitters": 30, "beams": 0, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "R6-style rig of transparent Parts (Head, Torso, Left/Right Arm, Left/Right Leg)", "carriers": "Head 3 emitters, Torso 7, each arm and leg 5; one extra StandAura and one lesser aura on Torso", "scripts": "none", "animation": "none", "other": "SpecialMesh x1; PointLight on Torso (brightness 1, range 8, white)"},
+  "entry_point": "none in place: all 30 emitters are authored Enabled and run on their own",
+  "preview_setup": "Native playback in Studio Play mode on an anchored rig, filmed from the original. shutdown sheet is harness-driven (emitters switched off).",
+  "captures": ["evidence/ref/LQ-TOXIC/b36_wide_steady.jpg", "evidence/ref/LQ-TOXIC/b36_close_steady.jpg", "evidence/ref/LQ-TOXIC/b36_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Plays. One solid lime-yellow cloud in roughly the rig's outline, with small green specks; the rig itself is hidden. The cloud barely changes shape between frames.",
+  "timing": {"authored": "Continuous; DarkAura lifetime 0.4-0.6 s, rate 59 each; StandAura lifetime 0.45 s at rate 1000; lesser aura lifetime 0.4 s at rate 20", "observed": "Steady sheet (2.2 s): near-constant silhouette with slow churn at the edges; shutdown sheet (0.8 s): cloud thins from about 0.4 s and is mostly specks by about 0.65 s", "inferred": "The shortest lifetimes of the group (max 0.6 s) explain the fast collapse"},
+  "loop": {"entry": "Not filmed for this key (startup sheet not opened)", "cycle": "No visible cycle; flicker only at the edges", "exit": "Shutdown sheet (harness): cloud reduced to sparse specks by about 0.65 s"},
+  "unresolved": ["Colour comes from the green texture itself while the colour keys are #FFF7F8 (observed in the sheets and on the wall)", "Emitters named DarkAura and green share identical settings"],
+  "particle_budget": {"layers": 30, "burst_particles": 0, "steady_particles_estimate": 1284},
+  "top_textures": ["10249842540 - solid green ragged blob silhouette (28 emitters)", "7451746284 - swirled white smoke wisps", "7451822955 - soft round white dot"]
+}

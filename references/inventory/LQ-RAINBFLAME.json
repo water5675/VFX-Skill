@@ -1,0 +1,17 @@
+{
+  "key": "LQ-RAINBFLAME", "display_name": "Aura Rainbow Flame (blue to magenta to orange flame on every body part)", "category": "aura",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Lowerish quality vfx/Aura_RainbFlame",
+  "counts": {"emitters": 50, "beams": 0, "trails": 0, "lights": 1, "scripts": 0},
+  "dependencies": {"rig": "Anchored humanoid dummy with 15 MeshParts; emitters directly on the parts", "carriers": "14 body parts with 3 emitters each (Head, arms, hands, legs, feet, LowerTorso); UpperTorso with 8 emitters and 1 PointLight", "scripts": "none", "animation": "none", "other": "none"},
+  "entry_point": "none needed: all 50 emitters are authored Enabled",
+  "preview_setup": "Native loop on the original anchored rig; steady = native playback; shutdown = harness switches emitters off",
+  "captures": ["evidence/ref/LQ-RAINBFLAME/b32_wide_steady.jpg", "evidence/ref/LQ-RAINBFLAME/b32_close_steady.jpg", "evidence/ref/LQ-RAINBFLAME/b32_wide_shutdown.jpg"],
+  "coverage": "Original playback observed",
+  "test_result": "Played on its own; flames show as orange, yellow, magenta and red flicker. In the close sheet the flame is cropped by the bottom edge of the frame, and the figure in the sheets reads as a grey block, so the view is partial. Pink hearts at the left of the wide sheet belong to the neighbouring Red Heart Fire (they keep running in the shutdown sheet).",
+  "timing": {"authored": "No EmitDelay or EmitDuration; EmitCount 50 on 48 emitters (all Enabled); lifetimes 0.1 to 1.15 s", "observed": "Flame body flickers with a 0.2-0.5 s rhythm; one large yellow tongue near +0.6 to 0.75 s in the close sheet", "inferred": "Short lifetimes (0.25-0.75 s on 48 layers) mean the flame shape is rewritten about 2 to 3 times per second"},
+  "loop": {"entry": "startup sheet not opened", "cycle": "no authored cycle; continuous flicker", "exit": "Harness-driven: the flame on the block is mostly gone by about +0.37 s and fully gone by about +0.47 s in the shutdown sheet"},
+  "unresolved": ["EmitCount 50 on Enabled emitters", "Why the figure reads as a grey block in the sheets"],
+  "particle_budget": {"layers": 50, "burst_particles": 2401, "steady_particles_estimate": 236},
+  "top_textures": ["138209242993782 4x4 curled flame tongues", "91804963265247 4x4 thin wind-streak swirls", "16010698693 4x4 small flame chips", "16879789169 soft round glow", "8084996370 soft small dot", "119285901217815 4x4 pale chromatic smoke"]
+}

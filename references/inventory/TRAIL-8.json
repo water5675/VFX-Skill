@@ -1,0 +1,45 @@
+{
+  "key": "TRAIL-8",
+  "display_name": "Trail Pack / Part[7] (red and blue double ribbon with outlined cloud puffs)",
+  "category": "trail",
+  "kind": "playable effect",
+  "instance_path": "Workspace/Trail Pack/Part[7]",
+  "counts": {"emitters": 2, "beams": 0, "trails": 2, "lights": 0, "scripts": 1},
+  "dependencies": {
+    "rig": "",
+    "carriers": "Part[7] (7.17 x 1 x 2, Transparency 1, Anchored, upright) holds both Trails; Attachment[4] (local X +0.262) holds both emitters. Attachment layout as Part[2]: +-3.185, 0, +0.262, -3.729, -1.734, 0; trail pairs not resolvable by name, but the sheets show the red ribbon offset outside the blue one, so the two trails use different pairs.",
+    "scripts": "Trail Pack/Part[7]/Script (lab:dumps/scripts/Trail_Pack/125_Script.lua): Heartbeat mover",
+    "animation": "",
+    "other": "Trail texture 18919601682 is pre-coloured (magenta/cyan/white strip)"
+  },
+  "entry_point": "Script in the part: horizontal circle radius 15, 3 rad/s = 45 studs/s, period 2.09 s; Position only.",
+  "preview_setup": "Native playback of the place's mover; fixed camera on the orbit centre (wide 58, close 27 studs), 5 s steady.",
+  "captures": [
+    "evidence/ref/TRAIL-8/b23_wide_steady.jpg",
+    "evidence/ref/TRAIL-8/b23_close_steady.jpg"
+  ],
+  "coverage": "Original playback observed",
+  "test_result": "Plays continuously: a saturated red outer ribbon and a cyan-white inner ribbon run side by side, topped with pale blue outlined cloud puffs and white sparkles. TRAIL-7's flame cloud fills the close camera every other second.",
+  "timing": {
+    "authored": "Trails Lifetime 1 s; Spec1 sparkles rate 45, life 0.4-1.5 s; Spec1 puffs (4x4 Loop 16 fps) rate 45, life 0.9 s; mover 3 rad/s.",
+    "observed": "Recorder clock. Continuous; the clean double ribbon is in frame at 0.51-0.78 s, 2.75 s, 3.01 s, 5.02 s: about every 2.2 s.",
+    "inferred": "Same build as TRAIL-3 with flat colours instead of gradients."
+  },
+  "loop": {
+    "entry": "not filmed; Enabled from Play start",
+    "cycle": "orbit 2.09 s authored; observed about 2.2 s",
+    "exit": "not filmed"
+  },
+  "unresolved": [
+    "Trail attachment pairs not resolvable by name",
+    "phase=first on both emitters; EmitCount 20 / EmitDelay 0 unused",
+    "18919902168 blank on wall page 15"
+  ],
+  "particle_budget": {"layers": 4, "burst_particles": 0, "steady_particles_estimate": 83},
+  "top_textures": [
+    "18919601682: pre-coloured magenta-cyan spiky strip",
+    "18919770734: 4x4 outlined cloud puffs breaking up",
+    "18919902168: not viewed (blank on wall page 15)"
+  ],
+  "evidence_recheck": "2026-12-04: re-verified against rebuilt b23_close_steady; no claim changed (clean double ribbon at close 0.51-0.78 s, 2.75 s, 3.01 s, 5.02 s; TRAIL-7 flame cloud fills the frame about 1.35-2.45 s and 3.3-4.4 s)."
+}
